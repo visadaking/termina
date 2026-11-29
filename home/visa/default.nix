@@ -42,6 +42,13 @@
     settings = {
       init.defaultBranch = "main";
       pull.rebase = false;
+      # Read-only helper: serve credentials from sops secret, ignore store/erase
+      # so git doesn't overwrite the managed file.
+      credential.helper =
+        let
+          credFile = "/run/secrets/git-credentials";
+        in
+        "!f(){ case \"$1\" in get) git credential-store --file=${credFile} get;; *) exit 0;; esac; }; f";
     };
   };
 
