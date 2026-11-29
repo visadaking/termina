@@ -12,7 +12,6 @@
     ./plasma/plasma.nix
     ./plasma/wallpapers.nix
     ./plasma/kdeconnect.nix
-    ./librewolf/librewolf.nix
     ./brave/brave.nix
     ./nixcord/nixcord.nix
     ./nixvim/nixvim.nix
