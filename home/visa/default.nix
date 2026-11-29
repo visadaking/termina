@@ -126,11 +126,11 @@
     enable = true;
     defaultApplications = {
       # web browser
-      "text/html" = [ "librewolf.desktop" ];
-      "x-scheme-handler/http" = [ "librewolf.desktop" ];
-      "x-scheme-handler/https" = [ "librewolf.desktop" ];
-      "x-scheme-handler/about" = [ "librewolf.desktop" ];
-      "x-scheme-handler/unknown" = [ "librewolf.desktop" ];
+      "text/html" = [ "brave-browser.desktop" ];
+      "x-scheme-handler/http" = [ "brave-browser.desktop" ];
+      "x-scheme-handler/https" = [ "brave-browser.desktop" ];
+      "x-scheme-handler/about" = [ "brave-browser.desktop" ];
+      "x-scheme-handler/unknown" = [ "brave-browser.desktop" ];
 
       # music player
       "audio/mpeg" = [ "org.fooyin.fooyin.desktop" ];
@@ -182,7 +182,7 @@
 
   home.sessionVariables = {
     EDITOR = "nvim";
-    BROWSER = "librewolf";
+    BROWSER = "brave";
     TERMINAL = "ghostty";
     NH_FLAKE = "$HOME/Projects/termina";
     # disable speech-dispatcher integration in electron wrappers (avoids crashes, thank you discord.)
