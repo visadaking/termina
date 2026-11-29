@@ -13,6 +13,7 @@
     ./plasma/wallpapers.nix
     ./plasma/kdeconnect.nix
     ./librewolf/librewolf.nix
+    ./brave/brave.nix
     ./nixcord/nixcord.nix
     ./nixvim/nixvim.nix
     ./zed/zed.nix
@@ -27,14 +28,14 @@
 
   home.username = "visa";
   home.homeDirectory = "/home/visa";
-  home.stateVersion = "26.11"; # match NixOS 26.11 (Zokor)
+  home.stateVersion = "26.11";
+  home.enableNixpkgsReleaseCheck = false;
 
   programs.home-manager.enable = true;
 
   # shells, aliases, and helpers live in ./zsh
 
-  # dev: neovim configured declaratively via nixvim (see nixvim.nix)
-  # (vim kept in system packages; nixvim provides nvim as default editor)
+  # dev: neovim configured declaratively via nixvim
   programs.git = {
     enable = true;
     # set identity locally (not committed here): git config --global user.name/user.email
@@ -42,7 +43,7 @@
     settings = {
       init.defaultBranch = "main";
       pull.rebase = false;
-      # Read-only helper: serve credentials from sops secret, ignore store/erase
+      # read only
       # so git doesn't overwrite the managed file.
       credential.helper =
         let
@@ -52,7 +53,7 @@
     };
   };
 
-  # Keep termina repo remotes declarative across reinstalls/reclones.
+  # repo remotes
   home.activation.ensureTerminaRemotes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     repo="/home/visa/Projects/termina"
     if [ -d "$repo/.git" ]; then
@@ -74,7 +75,7 @@
     nix-direnv.enable = true;
   };
 
-  # Sunshine user service (start/stop/restart via KDE Connect commands; no auto-start)
+  # sunshine user service
   systemd.user.services.sunshine = {
     Unit = {
       Description = "Sunshine game streaming host";
@@ -93,7 +94,7 @@
   # sunshine-screen (ddcutil dim/restore; config at ~/.config/sunshine-screen.conf)
   programs.sunshine-screen.enable = true;
 
-  # Maidware Project tools
+  # maidware Project tools
   programs.maid-bt.enable = true;
   programs.maid-runner.enable = true;
 
@@ -113,10 +114,10 @@
     ];
   };
 
-  # syncthing (user service, secrets/device IDs configured outside repo)
+  # syncthing
   services.syncthing = {
     enable = true;
-    # configure folders/devices via the Syncthing UI or a private local override; do not commit IDs/keys.
+
   };
 
   # apps (nixpkgs/native). Flatpak is enabled system-wide but no Flatpak apps declared here.
@@ -178,7 +179,7 @@
     };
   };
 
-  # keep secrets out of repo; browser passwords/keys/cookies/sessions excluded by migration script
+
   home.sessionVariables = {
     EDITOR = "nvim";
     BROWSER = "librewolf";
@@ -188,7 +189,7 @@
     NIXOS_SPEECH = "False";
   };
 
-  # ensure gui/systemd-user-launched apps also get the variable
+  # i love electron so much!
   systemd.user.sessionVariables = {
     NIXOS_SPEECH = "False";
   };

@@ -10,5 +10,6 @@
     ./desktop-kde.nix
     ./gaming.nix
     ./virtualisation.nix
+    ./brave.nix
   ];
 }

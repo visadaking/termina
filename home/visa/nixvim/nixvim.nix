@@ -7,6 +7,7 @@
     vimAlias = false;
     # avoid nixvim/nixpkgs follows warning when using HM with global pkgs
     nixpkgs.pkgs = pkgs;
+    version.enableNixpkgsReleaseCheck = false;
 
     globals.mapleader = " ";
 

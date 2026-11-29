@@ -1,0 +1,39 @@
+{ ... }:
+{
+  # brave managed policies + home/visa/brave/brave.nix.
+  environment.etc."brave/policies/managed/termina.json".text = builtins.toJSON {
+    # telemetry
+    MetricsReportingEnabled = false;
+    SafeBrowsingExtendedReportingEnabled = false;
+    UrlKeyedAnonymizedDataCollectionEnabled = false;
+    FeedbackSurveysEnabled = false;
+    BraveP3AEnabled = "Disabled";
+    BraveStatsPingEnabled = false;
+    BraveWebDiscoveryEnabled = false;
+
+    # crypto slop
+    BraveRewardsDisabled = true;
+    BraveWalletDisabled = true;
+    BraveVPNDisabled = 1;
+    BraveAIChatEnabled = false;
+    BraveNewsDisabled = true;
+    BraveTalkDisabled = true;
+
+    # settings
+    DefaultSearchProviderEnabled = true;
+    DefaultSearchProviderName = "Startpage";
+    DefaultSearchProviderSearchURL = "https://www.startpage.com/sp/search?query={searchTerms}";
+    DefaultSearchProviderSuggestURL = "https://www.startpage.com/osuggestions?q={searchTerms}";
+    DefaultSearchProviderIconURL = "https://www.startpage.com/favicon.ico";
+    PasswordManagerEnabled = false;
+    AutofillAddressEnabled = false;
+    AutofillCreditCardEnabled = false;
+    TranslateEnabled = false;
+    SpellcheckEnabled = true;
+    PromptForDownloadLocation = false;
+    RestoreOnStartup = 1;
+    HttpsOnlyMode = "force_enabled";
+    PromotionsEnabled = false;
+    SearchSuggestEnabled = false;
+  };
+}
