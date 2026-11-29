@@ -4,10 +4,9 @@
   environment.etc."brave/policies/managed/termina.json".text = builtins.toJSON {
     # telemetry
     MetricsReportingEnabled = false;
-    SafeBrowsingExtendedReportingEnabled = false;
     UrlKeyedAnonymizedDataCollectionEnabled = false;
     FeedbackSurveysEnabled = false;
-    BraveP3AEnabled = "Disabled";
+    BraveP3AEnabled = false;
     BraveStatsPingEnabled = false;
     BraveWebDiscoveryEnabled = false;
 
@@ -28,8 +27,8 @@
     DefaultSearchProviderName = "Startpage";
     DefaultSearchProviderSearchURL = "https://www.startpage.com/sp/search?query={searchTerms}";
     DefaultSearchProviderSuggestURL = "https://www.startpage.com/osuggestions?q={searchTerms}";
-    DefaultSearchProviderIconURL = "https://www.startpage.com/favicon.ico";
     PasswordManagerEnabled = false;
+    # deprecated by Chromium but still applied by Brave; replacement (AutofillSettings) is not reliably supported yet
     AutofillAddressEnabled = false;
     AutofillCreditCardEnabled = false;
     TranslateEnabled = false;
