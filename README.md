@@ -7,6 +7,7 @@ a personal nix config immutable/atomic configuration with semi dendritic layout,
 ```text
 .
 ├── assets/
+│   ├── brave/
 │   ├── feishin/
 │   ├── live-wallpapers/
 │   ├── plasma/
@@ -17,9 +18,9 @@ a personal nix config immutable/atomic configuration with semi dendritic layout,
 │   └── visa/
 │       ├── default.nix
 │       ├── packages.nix
+│       ├── brave/
 │       ├── fastfetch/
 │       ├── ghostty/
-│       ├── librewolf/
 │       ├── nightcap/
 │       ├── nixcord/
 │       ├── nixvim/
@@ -35,6 +36,7 @@ a personal nix config immutable/atomic configuration with semi dendritic layout,
 │       └── hardware.nix
 ├── modules/
 │   └── nixos/
+│       ├── brave.nix
 │       ├── common.nix
 │       ├── default.nix
 │       ├── desktop-kde.nix
@@ -48,10 +50,6 @@ a personal nix config immutable/atomic configuration with semi dendritic layout,
 │       └── virtualisation.nix
 ├── pkgs/
 ├── .gitignore
-├── README.md
-├── flake.lock
-├── flake.nix
-└── install.sh
 ```
 
 ## commands
