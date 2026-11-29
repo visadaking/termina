@@ -12,7 +12,7 @@
   t-update-input = "f(){ nix flake lock --update-input \"\${1:?usage: t-update-input <input>}\" ${homeDir}/Projects/termina; }; f";
   t-ch = "nix shell nixpkgs#nix -c nix-channel --update";
   t-test = "nix flake check ${homeDir}/Projects/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/termina#termina";
-  t-status = "termina status";
+  t-status = "git -C ${homeDir}/Projects/termina status -sb && echo '--- remotes ---' && git -C ${homeDir}/Projects/termina remote -v && echo '--- recent ---' && git -C ${homeDir}/Projects/termina log --oneline --decorate -5";
   t-log = "git -C ${homeDir}/Projects/termina log --oneline --decorate -10";
   t-push = "git -C ${homeDir}/Projects/termina push";
   t-backup = "git -C ${homeDir}/Projects/termina push origin main && git -C ${homeDir}/Projects/termina push rond main && git -C ${homeDir}/Projects/termina push codeberg main";
