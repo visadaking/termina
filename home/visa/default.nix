@@ -52,6 +52,19 @@
     };
   };
 
+  # Keep termina repo remotes declarative across reinstalls/reclones.
+  home.activation.ensureTerminaRemotes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    repo="/home/visa/Projects/termina"
+    if [ -d "$repo/.git" ]; then
+      ${pkgs.git}/bin/git -C "$repo" remote get-url rond >/dev/null 2>&1 \
+        || ${pkgs.git}/bin/git -C "$repo" remote add rond https://git.rond.cc/visa/termina.git
+      ${pkgs.git}/bin/git -C "$repo" remote set-url rond https://git.rond.cc/visa/termina.git
+      ${pkgs.git}/bin/git -C "$repo" remote get-url codeberg >/dev/null 2>&1 \
+        || ${pkgs.git}/bin/git -C "$repo" remote add codeberg https://codeberg.org/visa1337/termina.git
+      ${pkgs.git}/bin/git -C "$repo" remote set-url codeberg https://codeberg.org/visa1337/termina.git
+    fi
+  '';
+
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = true;
