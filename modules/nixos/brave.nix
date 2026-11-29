@@ -11,6 +11,10 @@
     BraveStatsPingEnabled = false;
     BraveWebDiscoveryEnabled = false;
 
+    # shields / privacy defaults (balanced)
+    DefaultBraveFingerprintingV2Setting = 3;
+    DefaultBraveAdblockSetting = 2;
+
     # crypto slop
     BraveRewardsDisabled = true;
     BraveWalletDisabled = true;
