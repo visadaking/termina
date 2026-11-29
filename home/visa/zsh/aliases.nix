@@ -15,7 +15,7 @@
   t-status = "git -C ${homeDir}/Projects/termina status -sb && echo '--- remotes ---' && git -C ${homeDir}/Projects/termina remote -v && echo '--- recent ---' && git -C ${homeDir}/Projects/termina log --oneline --decorate -5";
   t-log = "git -C ${homeDir}/Projects/termina log --oneline --decorate -10";
   t-push = "git -C ${homeDir}/Projects/termina push";
-  t-backup = "git -C ${homeDir}/Projects/termina push origin main && git -C ${homeDir}/Projects/termina push rond main && git -C ${homeDir}/Projects/termina push codeberg main";
+  t-backup = "f(){ r=0; for remote in origin rond codeberg; do echo \"==> $remote\"; git -C ${homeDir}/Projects/termina push $remote main || r=1; done; return $r; }; f";
   t-pushall = "t-backup";
   t-pull = "git -C ${homeDir}/Projects/termina pull --ff-only";
   # usage: t-commit "message"  (stages tracked changes in termina repo)
