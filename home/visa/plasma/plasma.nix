@@ -55,7 +55,10 @@ in
 
   # G25F2 with VRR set to Automatic
   xdg.configFile."kwinoutputconfig.json".source = ../../../assets/plasma/kwinoutputconfig-g25f2.json;
-  xdg.configFile."plasma-org.kde.plasma.desktop-appletsrc".source = ../../../assets/plasma/plasma-org.kde.plasma.desktop-appletsrc;
+  xdg.configFile."plasma-org.kde.plasma.desktop-appletsrc" = {
+    source = ../../../assets/plasma/plasma-org.kde.plasma.desktop-appletsrc;
+    force = false;
+  };
 
   # Plasma color schemes (from termina-dots)
   xdg.dataFile."color-schemes/TokyoNight.colors".source = ../../../assets/plasma/color-schemes/TokyoNight.colors;
