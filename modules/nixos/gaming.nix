@@ -8,7 +8,7 @@ in
   # gaming (optional/labeled). /games is mounted in hardware.nix and NEVER touched.
   programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true;
+    remotePlay.openFirewall = false;
     dedicatedServer.openFirewall = false;
     gamescopeSession.enable = false;
     # declarative compatibility
