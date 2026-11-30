@@ -2,11 +2,14 @@
   description = "termina";
 
   inputs = {
-    # nixos unstable
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # nixos stable
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    # unstable packages on stable base
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -103,26 +106,56 @@
             {
               # expose uad-ng GUI + uad CLI (flake inputs) as pkgs
               nixpkgs.overlays = [
-                (final: prev: {
-                  uad-ng = inputs.uad-ng.packages.${system}.uad-ng;
-                  uad-cli = inputs.uad-ng.packages.${system}.uad-cli;
-                  sable = inputs.sable-next.packages.${system}.sable-desktop;
-                  desktop-plus = final.callPackage ./pkgs/desktop-plus.nix { };
-                  root = final.callPackage ./pkgs/root.nix { };
-                  # build fixes for upstream hash/drift
-                  osu-lazer = prev.osu-lazer-bin;
-                  kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
-                    akonadiconsole = prev.emptyDirectory;
-                    akonadi-import-wizard = prev.emptyDirectory;
-                    ark = prev.emptyDirectory;
-                    elisa = prev.emptyDirectory;
-                    kmail = prev.emptyDirectory;
-                    kontact = prev.emptyDirectory;
-                    merkuro = prev.emptyDirectory;
-                    okular = prev.emptyDirectory;
-                    qrca = prev.emptyDirectory;
-                  });
-                })
+                (final: prev:
+                  let
+                    unstable = import inputs.nixpkgs-unstable {
+                      inherit system;
+                      config.allowUnfree = true;
+                    };
+                  in
+                  {
+                    inherit unstable;
+
+                    # keep selected user-facing packages on unstable
+                    inherit (unstable)
+                      bat
+                      docker-compose
+                      heroic
+                      llama-cpp
+                      netbird
+                      netbird-ui
+                      obs-studio
+                      obs-studio-plugins
+                      opencode
+                      proton-ge-bin
+                      proton-vpn
+                      qbittorrent
+                      ripgrep
+                      rpcs3
+                      simplex-chat-desktop
+                      typos
+                      umu-launcher
+                      unrar-free;
+
+                    uad-ng = inputs.uad-ng.packages.${system}.uad-ng;
+                    uad-cli = inputs.uad-ng.packages.${system}.uad-cli;
+                    sable = inputs.sable-next.packages.${system}.sable-desktop;
+                    desktop-plus = final.callPackage ./pkgs/desktop-plus.nix { };
+                    root = final.callPackage ./pkgs/root.nix { };
+                    # build fixes for upstream hash/drift
+                    osu-lazer = prev.osu-lazer-bin;
+                    kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
+                      akonadiconsole = prev.emptyDirectory;
+                      akonadi-import-wizard = prev.emptyDirectory;
+                      ark = prev.emptyDirectory;
+                      elisa = prev.emptyDirectory;
+                      kmail = prev.emptyDirectory;
+                      kontact = prev.emptyDirectory;
+                      merkuro = prev.emptyDirectory;
+                      okular = prev.emptyDirectory;
+                      qrca = prev.emptyDirectory;
+                    });
+                  })
               ];
             }
             {
