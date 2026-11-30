@@ -115,7 +115,7 @@
   # QMK keyboards
   hardware.keyboard.qmk.enable = true;
 
-  # appimage support (that doesn't work)
+  # appimage support
   programs.appimage = {
     enable = true;
     binfmt = true;
@@ -144,7 +144,7 @@
   # periodic TRIM for SSD/NVMe
   services.fstrim.enable = true;
 
-  # nix flatpak ( i hate it)
+  # flatpak
   services.flatpak.enable = true;
   services.flatpak.packages = [
     "org.desktop_plus.desktop-plus"

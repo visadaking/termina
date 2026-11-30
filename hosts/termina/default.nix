@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 {
   # Host-specific config for "termina" (hardware quirks, peripherals, host toggles).
   # Shared/reusable defaults live in modules/nixos/*.
@@ -83,11 +83,7 @@
   services.smartd.enable = false;
 
   # mDNS / local network discovery
-  services.avahi = {
-    enable = false;
-    nssmdns4 = false;
-    openFirewall = false;
-  };
+  services.avahi.enable = false;
 
   # location service (not needed)
   services.geoclue2.enable = false;
