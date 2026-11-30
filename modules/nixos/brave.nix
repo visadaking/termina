@@ -22,6 +22,12 @@
     BraveNewsDisabled = true;
     BraveTalkDisabled = true;
 
+    # features off
+    TorDisabled = true;
+    BraveSpeedreaderEnabled = false;
+    BraveWaybackMachineEnabled = false;
+    BraveLocalAIEnabled = false;
+
     # settings
     DefaultSearchProviderEnabled = true;
     DefaultSearchProviderName = "Startpage";
