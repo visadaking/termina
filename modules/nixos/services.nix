@@ -24,7 +24,7 @@
   services.tailscale.enable = true;
   systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
 
-  # netbird with autostart disabled
+  # netbird without autostart
   services.netbird.enable = true;
   systemd.services.netbird.wantedBy = lib.mkForce [ ];
 

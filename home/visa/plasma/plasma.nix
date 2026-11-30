@@ -68,7 +68,7 @@ in
     enable = true;
     workspace = {
       clickItemTo = "select";
-      wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/HX9lDRKacAAYOY1.jpg";
+      # wallpaper managed at runtime; declarative setting would override on each activation
       cursor = {
         theme = "Simp1e-Tokyo-Night-Storm";
         size = 24;

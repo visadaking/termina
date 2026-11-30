@@ -25,7 +25,7 @@
   t-dns-revert = "f(){ i=\${1:?usage: t-dns-revert <iface>}; sudo resolvectl revert \"$i\" && echo reverted: $i; }; f";
   t-cc = "sudo resolvectl flush-caches";
   fixaudio = "systemctl --user restart wireplumber pipewire pipewire-pulse";
-  netup = "sudo systemctl start netbird tailscaled";
+  netup = "f(){ case \"\${1:-on}\" in on|enable|start) sudo systemctl start netbird tailscaled ;; off|disable|stop) sudo systemctl stop netbird tailscaled ;; *) echo 'usage: netup [on|off]' ;; esac; }; f";
   cls = "clear";
   ff = "fastfetch";
   hy = "hyfetch";
