@@ -103,7 +103,6 @@ in
 
     # VPN
     proton-vpn
-    amnezia-vpn
 
     # native replacements/helpers for former AppImages/niche
     musicpresence # Discord/music rich presence
