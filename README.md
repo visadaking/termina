@@ -54,45 +54,42 @@ a personal stable atomic configuration with semi-dendritic layout, flake + home 
 
 ## commands
 
-im lazy 
-
 ```sh
-t-edit          # open ~/Projects/termina in nvim
+# edit
+t-edit          # open termina in nvim
 
-switch/updates
-t-switch        # rebuild and switch now
-t-boot          # rebuild and set it for next boot (doesn't switch right away)
-t-update        # update all flake inputs
-t-update-input  # update one input: t-update-input nixpkgs
-t-ch            # update all nix channels
-t-syu           # t-update + t-test + t-boot (safe update, set for next boot)
-t-check         # nix flake check
+# build/switch
+t-switch        # rebuild + switch now
+t-boot          # rebuild + set for next boot
+t-dry           # dry build
+t-check         # flake check
+t-test          # check + dry build
 
-dry tests
-t-dry           # dry build, see if it actually builds
-t-test          # t-check + t-dry (safe pre-switch/boot check)
+# updates
+t-update        # update flake inputs
+t-update-input  # update one input, e.g. t-update-input nixpkgs
+t-ch            # update nix channels
+t-syu           # update, check, dry build, boot
 
-vm
-vm-status       # show VM/KVM config state, loaded modules, and group membership
-vm-on           # enable VM/KVM stack and rebuild+switch
-vm-off          # disable VM/KVM stack and rebuild+switch
+# vm
+vm-status       # vm/kvm status
+vm-on           # enable vm/kvm
+vm-off          # disable vm/kvm
 
-git
-t-status        # termina status for ~/Projects/termina
-t-log           # recent commits for ~/Projects/termina
-t-pull          # git pull --ff-only in ~/Projects/termina
-t-commit "msg"  # stage + commit all changes in ~/Projects/termina
-t-push          # git push in ~/Projects/termina
-t-backup        # push main to origin + rond + codeberg
+# git
+t-status        # git status + remotes + recent commits
+t-log           # recent commits
+t-pull          # pull --ff-only
+t-commit "msg"  # stage all + commit
+t-push          # push current branch
+t-backup        # push main to origin, rond, codeberg
 t-pushall       # alias for t-backup
 
-dns
-t-dns-relax i   # temporary DNS relax for captive portals (runtime-only)
-t-dns-revert i  # revert DNS relax for an interface
-t-cc            # flush DNS caches
-
-network
-netup           # start netbird and tailscaled
+# dns/network
+t-dns-relax i   # temp dns relax for interface
+t-dns-revert i  # revert dns relax
+t-cc            # flush dns cache
+netup           # start netbird + tailscaled
 ```
 
 
