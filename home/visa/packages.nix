@@ -17,6 +17,7 @@ in
     fluxer-canary-bin
     sable
     signal-desktop
+    stoat-desktop
     telegram-desktop
 
     zoom-us
