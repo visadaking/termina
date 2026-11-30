@@ -2,26 +2,22 @@
 {
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [
-      22000
-      2234   # nicotine+ (soulseek)
-      22446
-    ];
-    allowedUDPPorts = [
-      22000
-      22446
-    ];
 
     interfaces.eno1 = {
       allowedTCPPorts = [
         1716              # kde connect
+        22000             # syncthing
+        2234              # nicotine+ (soulseek)
         8580
+        22446
         47984 47989 47990 48010
       ];
       allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
       allowedUDPPorts = [
         1716
-        21027
+        21027             # syncthing discovery
+        22000             # syncthing
+        22446
         47998 47999 48000 48002 48010
       ];
       allowedUDPPortRanges = [ { from = 1714; to = 1764; } ];
