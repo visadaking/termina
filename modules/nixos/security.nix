@@ -37,7 +37,8 @@
       Domains = [ "~." ];
       LLMNR = "false";
       MulticastDNS = "false";
-      FallbackDNS = [ "9.9.9.9" "149.112.112.112" ];
+      # fallback dns (ik cloudflare bad, what else is there?)
+      FallbackDNS = [ "1.1.1.2#security.cloudflare-dns.com" "1.0.0.2#security.cloudflare-dns.com" ];
     };
   };
   networking.nameservers = [ "9.9.9.9#dns.quad9.net" "149.112.112.112#dns.quad9.net" ];
