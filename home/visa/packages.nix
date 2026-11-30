@@ -90,8 +90,6 @@ in
     # gaming/helpers (Steam enabled system-wide); /games data untouched
     steam-run
     prismlauncher
-    itch
-    itch-dl
     moonlight-qt # Moonlight client (pairs with Sunshine host; ports opened in modules/security.nix)
     bottles
     goverlay
