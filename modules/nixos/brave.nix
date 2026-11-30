@@ -38,5 +38,6 @@
     HttpsOnlyMode = "force_enabled";
     PromotionsEnabled = false;
     SearchSuggestEnabled = false;
+    BraveDeAmpEnabled = true;
   };
 }
