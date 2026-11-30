@@ -1,6 +1,6 @@
 # termina
 
-a personal nix config immutable/atomic configuration with semi dendritic layout, flake and home manager and plasma manager
+a personal stable atomic configuration with semi-dendritic layout, flake + home manager + plasma manager
 
 ## layout 
 
