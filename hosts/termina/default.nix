@@ -80,14 +80,17 @@
   '';
 
   # smart health
-  services.smartd.enable = true;
+  services.smartd.enable = false;
 
   # mDNS / local network discovery
   services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
+    enable = false;
+    nssmdns4 = false;
+    openFirewall = false;
   };
+
+  # location service (not needed)
+  services.geoclue2.enable = false;
 
   system.stateVersion = "26.11";
 }
