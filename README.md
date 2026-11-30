@@ -90,6 +90,16 @@ t-dns-relax i   # temp dns relax for interface
 t-dns-revert i  # revert dns relax
 t-cc            # flush dns cache
 netup           # start netbird + tailscaled
+netup off       # stop netbird + tailscaled
+```
+
+## netbird & tailscale
+
+disabled by default, otherwise it's fine:
+
+```sh
+netup        # start
+netup off    # stop
 ```
 
 
