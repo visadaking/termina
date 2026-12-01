@@ -68,6 +68,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nightcap = {
+      url = "github:CoderDayton/nightcap";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
   };
 
   outputs =
@@ -104,7 +109,7 @@
             inputs.sops-nix.nixosModules.sops
             { programs.nix-index-database.comma.enable = true; }
             {
-              # expose uad-ng GUI + uad CLI (flake inputs) as pkgs
+              # NixOS base/core stays on 26.11 stable. User apps overlaid from unstable.
               nixpkgs.overlays = [
                 (final: prev:
                   let
@@ -118,30 +123,83 @@
 
                     # keep selected user-facing packages on unstable
                     inherit (unstable)
+                      amdgpu_top
+                      android-tools
+                      android-cli
+                      appimage-run
+                      audacity_3
                       bat
+                      beets
+                      bottles
                       docker-compose
+                      dolphin-emu
+                      dualsensectl
+                      eartag
+                      ente-auth
+                      feishin
+                      filezilla
+                      fooyin
+                      freac
+                      gh
+                      ghostty
+                      goverlay
+                      handbrake
                       heroic
+                      hyfetch
+                      jellyfin-media-player
+                      keepassxc
+                      krita
+                      lazygit
                       llama-cpp
+                      mediainfo
+                      mission-center
+                      moonlight-qt
+                      mpv
+                      mupen64plus
                       netbird
                       netbird-ui
+                      nh
+                      nicotine-plus
                       obs-studio
                       obs-studio-plugins
+                      obsidian
+                      onlyoffice-desktopeditors
                       opencode
+                      peazip
+                      prismlauncher
                       proton-ge-bin
                       proton-vpn
                       qbittorrent
+                      quassel
+                      reaper
                       ripgrep
                       rpcs3
+                      scrcpy
+                      shotcut
+                      signal-desktop
                       simplex-chat-desktop
+                      speedtest-cli
+                      spotify
+                      starship
+                      steam-run
+                      stoat-desktop
+                      telegram-desktop
+                      tokei
+                      tokyonight-gtk-theme
                       typos
                       umu-launcher
-                      unrar-free;
+                      unrar-free
+                      vlc
+                      wakeonlan
+                      yt-dlp
+                      zoom-us;
 
                     uad-ng = inputs.uad-ng.packages.${system}.uad-ng;
                     uad-cli = inputs.uad-ng.packages.${system}.uad-cli;
                     sable = inputs.sable-next.packages.${system}.sable-desktop;
                     desktop-plus = final.callPackage ./pkgs/desktop-plus.nix { };
                     root = final.callPackage ./pkgs/root.nix { };
+                    nightcap = inputs.nightcap.packages.${system}.default;
                     # build fixes for upstream hash/drift
                     osu-lazer = prev.osu-lazer-bin;
                     kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
@@ -161,7 +219,10 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.extraSpecialArgs = { inherit inputs system; };
+              home-manager.backupCommand = "${
+                nixpkgs.legacyPackages.${system}.bash
+              }/bin/bash -c 'mv -- \"$1\" \"$1.bak-$(date +%s)\"' --";
               home-manager.sharedModules = [
                 plasma-manager.homeModules.plasma-manager
                 sunshine-screen.homeModules.default
@@ -170,10 +231,6 @@
                 nixvim.homeModules.nixvim
                 nixcord.homeModules.nixcord
               ];
-              # avoid HM activation failures when a previous backup file already exists
-              home-manager.backupCommand = "${
-                nixpkgs.legacyPackages.${system}.bash
-              }/bin/bash -c 'mv -- \"$1\" \"$1.bak-$(date +%s)\"' --";
               home-manager.users.visa = import ./home/visa;
             }
           ];

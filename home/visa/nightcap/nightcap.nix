@@ -1,8 +1,10 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
-  # Nightcap (Flatpak) config - writable copies (Nightcap needs to write its config)
+  home.packages = [ pkgs.nightcap ];
+
+  # nightcap
   home.activation.nightcapConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    dir="$HOME/.var/app/io.github.CoderDayton.nightcap/config/mocktail"
+    dir="$HOME/.config/mocktail"
     $DRY_RUN_CMD mkdir -p "$dir"
     $DRY_RUN_CMD cat > "$dir/fflags.json" << 'JSON'
     {
