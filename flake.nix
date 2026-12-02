@@ -192,6 +192,7 @@
                       unrar-free
                       vlc
                       wakeonlan
+                      wrapOBS
                       yt-dlp
                       zoom-us
                       ;
