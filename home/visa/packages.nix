@@ -106,7 +106,6 @@ in
     proton-vpn
 
     # native replacements/helpers for former AppImages/niche
-    musicpresence # Discord/music rich presence
     # AppImages (appimage-run doesn't work but don't remove it)
     appimage-run
 
