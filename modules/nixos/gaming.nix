@@ -12,9 +12,10 @@ in
     dedicatedServer.openFirewall = false;
     gamescopeSession.enable = false;
     # declarative compatibility
-    # ProtonPlus remains installed for on-demand installs/updates (e.g. Proton-CachyOS).
+    # ProtonPlus is no longer used; compatibility tools are declarative.
     extraCompatPackages = with pkgs; [
       proton-ge-bin
+      proton-cachyos-bin
     ];
   };
   programs.gamescope = {
@@ -69,7 +70,6 @@ in
   boot.kernelModules = [ "ntsync" ];
 
   environment.systemPackages = with pkgs; [
-    protonplus
     heroic
     faugus-launcher
     mangohud

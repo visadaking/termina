@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   # Host-specific config for "termina" (hardware quirks, peripherals, host toggles).
   # Shared/reusable defaults live in modules/nixos/*.
@@ -12,9 +17,13 @@
 
   # termina hardware stuff
   termina.vm.enable = false;
-  boot.blacklistedKernelModules =
-    [ "sp5100_tco" ]
-    ++ lib.optionals (!config.termina.vm.enable) [ "kvm" "kvm_amd" ];
+  boot.blacklistedKernelModules = [
+    "sp5100_tco"
+  ]
+  ++ lib.optionals (!config.termina.vm.enable) [
+    "kvm"
+    "kvm_amd"
+  ];
 
   environment.systemPackages = [
     (pkgs.writeShellScriptBin "vm-on" ''
@@ -80,7 +89,7 @@
   '';
 
   # smart health
-  services.smartd.enable = false;
+  services.smartd.enable = true;
 
   # mDNS / local network discovery
   services.avahi.enable = false;

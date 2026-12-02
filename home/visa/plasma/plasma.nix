@@ -61,8 +61,10 @@ in
   };
 
   # Plasma color schemes (from termina-dots)
-  xdg.dataFile."color-schemes/TokyoNight.colors".source = ../../../assets/plasma/color-schemes/TokyoNight.colors;
-  xdg.dataFile."color-schemes/TokyoNightStorm.colors".source = ../../../assets/plasma/color-schemes/TokyoNightStorm.colors;
+  xdg.dataFile."color-schemes/TokyoNight.colors".source =
+    ../../../assets/plasma/color-schemes/TokyoNight.colors;
+  xdg.dataFile."color-schemes/TokyoNightStorm.colors".source =
+    ../../../assets/plasma/color-schemes/TokyoNightStorm.colors;
 
   # plasma manager
   # keybinds
@@ -166,25 +168,60 @@ in
             name = "Halves";
             padding = 6;
             zones = [
-              { x = 0; y = 0; width = 50; height = 100; }
-              { x = 50; y = 0; width = 50; height = 100; }
+              {
+                x = 0;
+                y = 0;
+                width = 50;
+                height = 100;
+              }
+              {
+                x = 50;
+                y = 0;
+                width = 50;
+                height = 100;
+              }
             ];
           }
           {
             name = "1/3-2/3";
             padding = 6;
             zones = [
-              { x = 0; y = 0; width = 33.33; height = 100; }
-              { x = 33.33; y = 0; width = 66.67; height = 100; }
+              {
+                x = 0;
+                y = 0;
+                width = 33.33;
+                height = 100;
+              }
+              {
+                x = 33.33;
+                y = 0;
+                width = 66.67;
+                height = 100;
+              }
             ];
           }
           {
             name = "Equal Thirds";
             padding = 6;
             zones = [
-              { x = 0; y = 0; width = 33.33; height = 100; }
-              { x = 33.33; y = 0; width = 33.33; height = 100; }
-              { x = 66.66; y = 0; width = 33.34; height = 100; }
+              {
+                x = 0;
+                y = 0;
+                width = 33.33;
+                height = 100;
+              }
+              {
+                x = 33.33;
+                y = 0;
+                width = 33.33;
+                height = 100;
+              }
+              {
+                x = 66.66;
+                y = 0;
+                width = 33.34;
+                height = 100;
+              }
             ];
           }
         ];

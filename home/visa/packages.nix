@@ -67,9 +67,11 @@ in
     home-manager
     kdePackages.kcolorchooser # color picker
     android-tools # adb, fastboot, etc.
-    android-cli
     scrcpy # Android screen mirroring/control over adb
     uad-ng # Universal Android Debloater Next Generation (GUI; adb wrapped)
+    jdk17
+    cargo-tauri
+    rustup
     nh # Nix helper
     speedtest-cli
     # amdgpu stuff
@@ -99,7 +101,6 @@ in
     dolphin-emu # GameCube / Wii emulator
     rpcs3 # PlayStation 3 emulator
     mupen64plus # Nintendo 64 emulator
-    
 
     # VPN
     proton-vpn

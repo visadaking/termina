@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.termina.vm;
 in
@@ -6,17 +11,6 @@ in
   options.termina.vm.enable = lib.mkEnableOption "VM/KVM stack (libvirt, virt-manager, KVM access)";
 
   config = lib.mkMerge [
-    {
-      # docker
-      virtualisation.docker.enable = true;
-      systemd.services.docker.wantedBy = lib.mkForce [ ];
-      systemd.sockets.docker.wantedBy = lib.mkForce [ ];
-
-      environment.systemPackages = with pkgs; [
-        docker-compose
-      ];
-    }
-
     (lib.mkIf cfg.enable {
       virtualisation.libvirtd = {
         enable = true;

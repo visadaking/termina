@@ -14,7 +14,6 @@
     # chrome web store extension IDs
     extensions = [
       { id = "ammjkodgmmoknidbanneddgankgfejfh"; } # 7TV
-      { id = "eimadpbcbfnmbkopoojfekhnkhdbieeh"; } # Dark Reader
       { id = "plhdclenpaecffbcefjmpkkbdpkmhhbj"; } # Discrub
       { id = "oboonakemofpalcgghocfoadofidjkkk"; } # KeePassXC
       { id = "kolhjbddamlepljhchmgmlabaanmpegk"; } # Librezam

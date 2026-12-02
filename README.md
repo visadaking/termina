@@ -68,7 +68,6 @@ t-test          # check + dry build
 # updates
 t-update        # update flake inputs
 t-update-input  # update one input, e.g. t-update-input nixpkgs
-t-ch            # update nix channels
 t-syu           # update, check, dry build, boot
 
 # vm

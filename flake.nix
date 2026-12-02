@@ -109,9 +109,11 @@
             inputs.sops-nix.nixosModules.sops
             { programs.nix-index-database.comma.enable = true; }
             {
+              nixpkgs.config.android_sdk.accept_license = true;
               # NixOS base/core stays on 26.11 stable. User apps overlaid from unstable.
               nixpkgs.overlays = [
-                (final: prev:
+                (
+                  final: prev:
                   let
                     unstable = import inputs.nixpkgs-unstable {
                       inherit system;
@@ -131,7 +133,6 @@
                       bat
                       beets
                       bottles
-                      docker-compose
                       dolphin-emu
                       dualsensectl
                       eartag
@@ -192,7 +193,8 @@
                       vlc
                       wakeonlan
                       yt-dlp
-                      zoom-us;
+                      zoom-us
+                      ;
 
                     uad-ng = inputs.uad-ng.packages.${system}.uad-ng;
                     uad-cli = inputs.uad-ng.packages.${system}.uad-cli;
@@ -202,18 +204,21 @@
                     nightcap = inputs.nightcap.packages.${system}.default;
                     # build fixes for upstream hash/drift
                     osu-lazer = prev.osu-lazer-bin;
-                    kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
-                      akonadiconsole = prev.emptyDirectory;
-                      akonadi-import-wizard = prev.emptyDirectory;
-                      ark = prev.emptyDirectory;
-                      elisa = prev.emptyDirectory;
-                      kmail = prev.emptyDirectory;
-                      kontact = prev.emptyDirectory;
-                      merkuro = prev.emptyDirectory;
-                      okular = prev.emptyDirectory;
-                      qrca = prev.emptyDirectory;
-                    });
-                  })
+                    kdePackages = prev.kdePackages.overrideScope (
+                      kfinal: kprev: {
+                        akonadiconsole = prev.emptyDirectory;
+                        akonadi-import-wizard = prev.emptyDirectory;
+                        ark = prev.emptyDirectory;
+                        elisa = prev.emptyDirectory;
+                        kmail = prev.emptyDirectory;
+                        kontact = prev.emptyDirectory;
+                        merkuro = prev.emptyDirectory;
+                        okular = prev.emptyDirectory;
+                        qrca = prev.emptyDirectory;
+                      }
+                    );
+                  }
+                )
               ];
             }
             {

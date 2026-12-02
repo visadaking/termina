@@ -3,24 +3,46 @@
   networking.firewall = {
     enable = true;
 
+    # phone services
+    allowedTCPPorts = [
+      1716
+      22000
+      47984
+      47989
+      47990
+      48010
+    ];
+    allowedTCPPortRanges = [
+      {
+        from = 1714;
+        to = 1764;
+      }
+    ];
+    allowedUDPPorts = [
+      1716
+      21027
+      22000
+      47998
+      47999
+      48000
+      48002
+      48010
+    ];
+    allowedUDPPortRanges = [
+      {
+        from = 1714;
+        to = 1764;
+      }
+    ];
+
+    # local
     interfaces.eno1 = {
       allowedTCPPorts = [
-        1716              # kde connect
-        22000             # syncthing
-        2234              # nicotine+ (soulseek)
+        2234
         8580
         22446
-        47984 47989 47990 48010
       ];
-      allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
-      allowedUDPPorts = [
-        1716
-        21027             # syncthing discovery
-        22000             # syncthing
-        22446
-        47998 47999 48000 48002 48010
-      ];
-      allowedUDPPortRanges = [ { from = 1714; to = 1764; } ];
+      allowedUDPPorts = [ 22446 ];
     };
   };
 
@@ -34,10 +56,16 @@
       LLMNR = "false";
       MulticastDNS = "false";
       # fallback dns (ik cloudflare bad, what else is there?)
-      FallbackDNS = [ "1.1.1.2#security.cloudflare-dns.com" "1.0.0.2#security.cloudflare-dns.com" ];
+      FallbackDNS = [
+        "1.1.1.2#security.cloudflare-dns.com"
+        "1.0.0.2#security.cloudflare-dns.com"
+      ];
     };
   };
-  networking.nameservers = [ "9.9.9.9#dns.quad9.net" "149.112.112.112#dns.quad9.net" ];
+  networking.nameservers = [
+    "9.9.9.9#dns.quad9.net"
+    "149.112.112.112#dns.quad9.net"
+  ];
 
   # Split DNS
   networking.networkmanager.ensureProfiles.profiles."Wired connection 1" = {

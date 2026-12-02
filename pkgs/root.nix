@@ -1,6 +1,10 @@
 # Root - packaged from official Linux AppImage.
 # Installer: https://installer.rootapp.com/installer/Linux/X64/Root.AppImage
-{ appimageTools, fetchurl, procps }:
+{
+  appimageTools,
+  fetchurl,
+  procps,
+}:
 
 let
   pname = "root";

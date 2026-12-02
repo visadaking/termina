@@ -52,7 +52,6 @@
   systemd.services.NetworkManager-config-initrd.enable = false;
   systemd.services.NetworkManager-wait-online-initrd.enable = false;
 
-
   # pipewire
   services.pipewire = {
     enable = true;
@@ -182,8 +181,6 @@
 
   # localsend
   programs.localsend.enable = true;
-
-
 
   # fonts
   fonts.packages = with pkgs; [

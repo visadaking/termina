@@ -34,7 +34,11 @@
     icon = "vesktop";
     terminal = false;
     type = "Application";
-    categories = [ "Network" "InstantMessaging" "Chat" ];
+    categories = [
+      "Network"
+      "InstantMessaging"
+      "Chat"
+    ];
     mimeType = [ "x-scheme-handler/discord" ];
     settings = {
       Keywords = "discord;vencord;electron;chat";

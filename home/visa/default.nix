@@ -6,6 +6,19 @@
   osConfig ? { },
   ...
 }:
+let
+  androidComposition = pkgs.androidenv.composeAndroidPackages {
+    platformVersions = [ "36" ];
+    buildToolsVersions = [
+      "35.0.0"
+      "36.0.0"
+    ];
+    cmakeVersions = [ "4.1.2" ];
+    includeNDK = true;
+    ndkVersions = [ "30.0.16248370" ];
+  };
+  androidSdk = androidComposition.androidsdk;
+in
 {
   imports = [
     ./packages.nix
@@ -178,6 +191,7 @@
     };
   };
 
+  home.packages = [ androidSdk ];
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -186,6 +200,12 @@
     NH_FLAKE = "$HOME/Projects/termina";
     # disable speech-dispatcher integration in electron wrappers (avoids crashes, thank you discord.)
     NIXOS_SPEECH = "False";
+    JAVA_HOME = "${pkgs.jdk17.home}";
+    ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+    ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+    ANDROID_NDK_ROOT = "${androidSdk}/libexec/android-sdk/ndk-bundle";
+    NDK_HOME = "${androidSdk}/libexec/android-sdk/ndk-bundle";
+    GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/libexec/android-sdk/build-tools/36.0.0/aapt2";
   };
 
   # i love electron so much!
@@ -193,4 +213,3 @@
     NIXOS_SPEECH = "False";
   };
 }
-

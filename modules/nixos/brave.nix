@@ -17,7 +17,7 @@
     # crypto slop
     BraveRewardsDisabled = true;
     BraveWalletDisabled = true;
-    BraveVPNDisabled = 1;
+    BraveVPNDisabled = true;
     BraveAIChatEnabled = false;
     BraveNewsDisabled = true;
     BraveTalkDisabled = true;
