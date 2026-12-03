@@ -122,9 +122,16 @@
               boot.loader.systemd-boot.extraInstallCommands = ''
                 esp=${config.boot.loader.efi.efiSysMountPoint}
                 for entry in "$esp"/loader/entries/*.conf; do
-                  if grep -q '^title .*(eac)' "$entry"; then continue; fi
-                  kernel=$(sed -n 's/^linux //p' "$entry" | head -n1)
+                  eac=0
+                  kernel=
+                  while IFS= read -r line; do
+                    case "$line" in
+                      title*"(eac)"*) eac=1 ;;
+                      "linux "*) kernel=''${line#linux } ;;
+                    esac
+                  done < "$entry"
                   [ -n "$kernel" ] || continue
+                  if [ "$eac" = 1 ]; then continue; fi
                   ${lib.getExe pkgs.sbctl} sign "$esp$kernel" || true
                 done
               '';
