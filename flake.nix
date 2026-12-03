@@ -154,7 +154,9 @@
                   });
                 })
               ];
-              # AMD override: module defaults to intel_iommu=on
+              # AMD override: module defaults to intel_iommu=on, but EAC greps
+              # for the literal string even on AMD, so keep it alongside the
+              # AMD-specific params.
               specialisation.eac.configuration = { lib, pkgs, ... }: {
                 boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
                 # root is XFS on NVMe; both are modules in the CachyOS kernel.
@@ -170,6 +172,7 @@
                   "lockdown=integrity"
                   "module.sig_enforce=1"
                   "iommu.passthrough=0"
+                  "intel_iommu=on"
                   "amd_iommu=force_isolation"
                   "sysctl.kernel.kexec_load_disabled=1"
                 ];
