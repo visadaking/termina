@@ -13,13 +13,24 @@
     })
   ];
 
-  # UEFI
-  boot.loader.systemd-boot.enable = true;
+  # UEFI + secure boot (lanzaboote). required by easy anti-cheat linux v2 (fortnite).
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/etc/sbctl";
+    autoGenerateKeys.enable = true;
+    autoEnrollKeys.enable = true;
+  };
+  boot.loader.systemd-boot.enable = false;
   boot.loader.systemd-boot.editor = false;
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.timeout = 1;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
+  # eac linux v2 requirements: lockdown in integrity mode + kexec disabled.
+  # nixpkgs signs kernel modules at build and trusts them via the builtin
+  # kernel keyring, so lockdown=integrity is safe here.
+  boot.kernelParams = [ "lockdown=integrity" ];
+  boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
   # mainline latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
   # Workaround for amdgpu/DC advertising DRM_FORMAT_RGBA8888 (RA24) but rejecting it,

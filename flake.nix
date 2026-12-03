@@ -73,6 +73,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
@@ -89,6 +94,7 @@
       nix-index-database,
       nixcord,
       sable-next,
+      lanzaboote,
       ...
     }:
     let
@@ -104,6 +110,7 @@
             })
             ./hosts/${hostName}
             nix-flatpak.nixosModules.nix-flatpak
+            inputs.lanzaboote.nixosModules.lanzaboote
             home-manager.nixosModules.home-manager
             nix-index-database.nixosModules.nix-index
             inputs.sops-nix.nixosModules.sops
