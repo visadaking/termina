@@ -148,11 +148,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796229030,
-        "narHash": "sha256-msV7QA62mkD9GLt4phZlCM/zg2lpN+nMF244yD8koA8=",
+        "lastModified": 1796274065,
+        "narHash": "sha256-23BXzHVqdxYDxBH8fwjyBD5XNKr8swpOcEA/v1uFPMc=",
         "owner": "CoderDayton",
         "repo": "nightcap",
-        "rev": "59487be0b0d459ceb1dcc3443754daf32feb79c2",
+        "rev": "cf672602245c86caa8aa4ee5e309680631bc4da0",
         "type": "github"
       },
       "original": {
@@ -443,11 +443,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795471345,
-        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {
