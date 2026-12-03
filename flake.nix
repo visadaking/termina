@@ -73,6 +73,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    chaotic = {
+      url = "github:chaotic-cx/nyx";
+    };
+
   };
 
   outputs =
@@ -89,6 +93,7 @@
       nix-index-database,
       nixcord,
       sable-next,
+      chaotic,
       ...
     }:
     let
@@ -103,11 +108,67 @@
               system.configurationRevision = lib.mkDefault (self.shortRev or self.dirtyShortRev or "unknown");
             })
             ./hosts/${hostName}
+            chaotic.nixosModules.default
             nix-flatpak.nixosModules.nix-flatpak
             home-manager.nixosModules.home-manager
             nix-index-database.nixosModules.nix-index
             inputs.sops-nix.nixosModules.sops
             { programs.nix-index-database.comma.enable = true; }
+            ({ config, lib, pkgs, ... }: {
+              chaotic.cachyos-eac.enable = true;
+              # NixOS kernels ship unsigned; sign them with our own db key so
+              # they still boot with Secure Boot on. The eac kernel keeps the
+              # CachyOS signature and must not be re-signed.
+              boot.loader.systemd-boot.extraInstallCommands = ''
+                esp=${config.boot.loader.efi.efiSysMountPoint}
+                for entry in "$esp"/loader/entries/*.conf; do
+                  if grep -q '^title .*(eac)' "$entry"; then continue; fi
+                  kernel=$(sed -n 's/^linux //p' "$entry" | head -n1)
+                  [ -n "$kernel" ] || continue
+                  ${lib.getExe pkgs.sbctl} sign "$esp$kernel" || true
+                done
+              '';
+              nixpkgs.overlays = [
+                (final: prev: {
+                  linuxPackages_cachyos-eac-bin = prev.linuxPackages_cachyos-eac-bin.extend (lpself: lpsuper: {
+                    kernel = lpsuper.kernel.overrideAttrs (old: {
+                      src = final.fetchurl {
+                        url = "https://archive.cachyos.org/archive/cachyos/linux-cachyos-eac-7.3.5-2-x86_64.pkg.tar.zst";
+                        hash = "sha256-i5PoJSXsbmdX1rHY+yLGG0cJ+7YjmuqZEX6d+ZIHi/k=";
+                      };
+                      # the binary package ships no depmod output, which makes the
+                      # initrd module closure fail to resolve any module
+                      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.kmod ];
+                      postInstall = (old.postInstall or "") + ''
+                        ver=$(basename "$out"/lib/modules/*)
+                        depmod -b "$out" -a "$ver"
+                      '';
+                    });
+                  });
+                })
+              ];
+              # AMD override: module defaults to intel_iommu=on
+              specialisation.eac.configuration = { lib, pkgs, ... }: {
+                boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
+                # root is XFS on NVMe; both are modules in the CachyOS kernel.
+                # the base list also names modules that are built-in here, which
+                # breaks the initrd shrink step, so keep only real modules.
+                boot.initrd.availableKernelModules = lib.mkForce [
+                  "nvme"
+                  "xfs"
+                  "usb_storage"
+                  "sr_mod"
+                ];
+                boot.kernelParams = lib.mkForce [
+                  "lockdown=integrity"
+                  "module.sig_enforce=1"
+                  "iommu.passthrough=0"
+                  "amd_iommu=force_isolation"
+                  "sysctl.kernel.kexec_load_disabled=1"
+                ];
+                environment.systemPackages = [ pkgs.epic-games-launcher ];
+              };
+            })
             {
               nixpkgs.config.android_sdk.accept_license = true;
               # NixOS base/core stays on 26.11 stable. User apps overlaid from unstable.
