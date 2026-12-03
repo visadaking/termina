@@ -44,6 +44,7 @@
     qdiskinfo
     qdirstat
     smartmontools
+    sbctl
     ntfs3g
     exfatprogs # NTFS/exFAT support
     netbird
