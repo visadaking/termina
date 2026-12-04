@@ -1,6 +1,6 @@
-# Pinned ahead of the chaotic overlays manifest: 0.125.0 is force-upgraded
-# to 0.128.0 by Epic, but the bundled AppImage cannot self-update once
-# extracted into the store, so the launcher refuses to start games.
+# Pinned ahead of the chaotic overlays manifest: Epic force-upgrades the
+# launcher, but the bundled AppImage cannot self-update once extracted into
+# the store, so a stale pin refuses to start games.
 {
   lib,
   appimageTools,
@@ -9,11 +9,11 @@
 
 let
   pname = "epic-games-launcher";
-  version = "0.128.0+g2056f81";
+  version = "0.129.0+gd00e274";
 
   src = fetchurl {
-    url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.128.0%2Bg2056f81/Linux/EpicGamesLauncher-x86_64.AppImage";
-    hash = "sha256-NPuEAMN0VuS9qBVd/SPjVbdMTM5ELh1z6e8QbxudolA=";
+    url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.129.0%2Bgd00e274/Linux/EpicGamesLauncher-x86_64.AppImage";
+    hash = "sha256-GNbM//lMC7ZaT5/EJAAeZCNjii0IC41T+TkiknMdBYo=";
   };
 
   contents = appimageTools.extract { inherit pname version src; };
