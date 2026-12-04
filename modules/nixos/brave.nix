@@ -23,6 +23,7 @@
     BraveTalkDisabled = true;
 
     # features off
+    BackgroundModeEnabled = false;
     TorDisabled = true;
     BraveSpeedreaderEnabled = false;
     BraveWaybackMachineEnabled = false;
