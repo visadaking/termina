@@ -6,6 +6,7 @@
     MetricsReportingEnabled = false;
     UrlKeyedAnonymizedDataCollectionEnabled = false;
     FeedbackSurveysEnabled = false;
+    SafeBrowsingExtendedReportingEnabled = false;
     BraveP3AEnabled = false;
     BraveStatsPingEnabled = false;
     BraveWebDiscoveryEnabled = false;
