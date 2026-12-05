@@ -6,7 +6,6 @@
     MetricsReportingEnabled = false;
     UrlKeyedAnonymizedDataCollectionEnabled = false;
     FeedbackSurveysEnabled = false;
-    SafeBrowsingExtendedReportingEnabled = false;
     BraveP3AEnabled = false;
     BraveStatsPingEnabled = false;
     BraveWebDiscoveryEnabled = false;
@@ -29,6 +28,10 @@
     BraveSpeedreaderEnabled = false;
     BraveWaybackMachineEnabled = false;
     BraveLocalAIEnabled = false;
+
+    # memory saver (balanced)
+    HighEfficiencyModeEnabled = true;
+    MemorySaverModeSavings = 1;
 
     # settings
     DefaultSearchProviderEnabled = true;
