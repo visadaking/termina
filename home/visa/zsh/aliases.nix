@@ -5,6 +5,7 @@
   t-check = "nix flake check ${homeDir}/Projects/termina";
   t-dry = "sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/termina#termina";
   t-switch = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/termina#termina";
+  t-eac = "sudo nixos-rebuild switch --specialisation eac --flake ${homeDir}/Projects/termina#termina";
   t-boot = "sudo nixos-rebuild boot --flake ${homeDir}/Projects/termina#termina";
   t-roll = "sudo nixos-rebuild switch --rollback";
   t-syu = "nix flake update --flake ${homeDir}/Projects/termina && nix flake check ${homeDir}/Projects/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/termina#termina && sudo nixos-rebuild boot --flake ${homeDir}/Projects/termina#termina";
