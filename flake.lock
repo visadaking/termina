@@ -162,11 +162,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795870327,
-        "narHash": "sha256-ARxm1ZR+e+ajQt24h/TCu24D64N3R6ZCyL+kBoasOAQ=",
+        "lastModified": 1796496926,
+        "narHash": "sha256-mfkVlEbHaDF8oQh7rFhAYmGZe9SedkFt9dmvVglE5Hw=",
         "owner": "Maidware-Project",
         "repo": "Maid-BT",
-        "rev": "12ca74d6cc72e89103952a73bd63d5a2812a0336",
+        "rev": "c4984b5f4f76c4c11f7352b15b0838a726722bec",
         "type": "github"
       },
       "original": {
@@ -182,11 +182,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795870327,
-        "narHash": "sha256-YnxjOL7xkrgVQPVCydJ/gYOBLB0DnyVe+E7AEgbfbCk=",
+        "lastModified": 1796497145,
+        "narHash": "sha256-bE5uP+PfBHwxltMRWqQcMXMWbA5nsy+T1GCLuwwaQH0=",
         "owner": "Maidware-Project",
         "repo": "Maid-Runner",
-        "rev": "0a88f0838be4e66e4c56e9aeed2a94f4d573ecb1",
+        "rev": "5a8e13cc00504dde6f28df247ef3bc5b022071b6",
         "type": "github"
       },
       "original": {
