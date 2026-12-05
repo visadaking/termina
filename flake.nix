@@ -139,10 +139,6 @@
                 (final: prev: {
                   linuxPackages_cachyos-eac-bin = prev.linuxPackages_cachyos-eac-bin.extend (lpself: lpsuper: {
                     kernel = lpsuper.kernel.overrideAttrs (old: {
-                      src = final.fetchurl {
-                        url = "https://archive.cachyos.org/archive/cachyos/linux-cachyos-eac-7.3.5-2-x86_64.pkg.tar.zst";
-                        hash = "sha256-i5PoJSXsbmdX1rHY+yLGG0cJ+7YjmuqZEX6d+ZIHi/k=";
-                      };
                       # the binary package ships no depmod output, which makes the
                       # initrd module closure fail to resolve any module
                       nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.kmod ];
