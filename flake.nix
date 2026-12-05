@@ -176,9 +176,6 @@
                   "amd_iommu=force_isolation"
                   "sysctl.kernel.kexec_load_disabled=1"
                 ];
-                environment.systemPackages = [
-                  (pkgs.callPackage ./pkgs/epic-games-launcher.nix { })
-                ];
               };
             })
             {
