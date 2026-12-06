@@ -24,6 +24,7 @@ in
     ./packages.nix
     ./plasma/plasma.nix
     ./plasma/wallpapers.nix
+    ./plasma/systemmonitor.nix
     ./plasma/kdeconnect.nix
     ./brave/brave.nix
     ./nixcord/nixcord.nix

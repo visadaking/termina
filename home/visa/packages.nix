@@ -53,6 +53,7 @@ in
     peazip
     freac # audio converter (org.freac.freac)
     kdePackages.filelight
+    kdePackages.plasma-systemmonitor
     qbittorrent
     netbird-ui
 

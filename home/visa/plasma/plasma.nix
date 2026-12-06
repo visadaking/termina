@@ -137,6 +137,11 @@ in
       spectaclerc.GuiConfig.quitAfterSaveCopyExport = true;
       spectaclerc.ImageSave.imageCompressionQuality = 100;
       spectaclerc.ImageSave.preferredImageFormat = "png";
+      # System Monitor pages (assets/plasma/systemmonitor)
+      systemmonitorrc.General = {
+        pageOrder.value = "overview.page,cpu.page,memory.page,disks.page,network.page,gpu.page,applications.page,processes.page,history.page";
+        startPage.value = "overview.page";
+      };
 
       kscreenlockerrc.Daemon.Autolock = false;
       kscreenlockerrc.Daemon.LockGrace = 0;
