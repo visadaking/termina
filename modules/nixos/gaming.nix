@@ -3,6 +3,7 @@
 let
   # native OpenAL Soft (Windows DLLs) for wine prefixes; see pkgs/openal-win.nix
   openal-win = pkgs.callPackage ../../pkgs/openal-win.nix { };
+  epic-games-launcher = pkgs.callPackage ../../pkgs/epic-games-launcher.nix { };
 in
 {
   # gaming (optional/labeled). /games is mounted in hardware.nix and NEVER touched.
@@ -18,10 +19,10 @@ in
       proton-cachyos-bin
     ];
   };
-  # Fortnite needs the EAC kernel, so the launcher lives in that specialisation.
+  # Fortnite needs the EAC kernel; keep the launcher in the specialisation too.
   specialisation.eac.configuration = {
     environment.systemPackages = [
-      (pkgs.callPackage ../../pkgs/epic-games-launcher.nix { })
+      epic-games-launcher
     ];
   };
 
@@ -77,6 +78,7 @@ in
   boot.kernelModules = [ "ntsync" ];
 
   environment.systemPackages = with pkgs; [
+    epic-games-launcher
     heroic
     faugus-launcher
     mangohud
