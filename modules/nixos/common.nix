@@ -129,6 +129,11 @@
     algorithm = "zstd";
     memoryPercent = 50;
   };
+  # zram is cheap: swap idle anon pages before dropping file cache, reclaim earlier
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.watermark_scale_factor" = 125;
+  };
 
   # periodic TRIM for SSD/NVMe
   services.fstrim.enable = true;
