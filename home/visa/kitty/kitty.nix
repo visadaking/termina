@@ -68,6 +68,9 @@
     tab_title_template "{index}: {title}"
 
     # clipboard / tabs / windows
+    # ghostty parity: selecting text copies it to the system clipboard
+    copy_on_select clipboard
+    strip_trailing_spaces smart
     map ctrl+shift+c copy_to_clipboard
     map ctrl+shift+v paste_from_clipboard
     map ctrl+shift+t new_tab
