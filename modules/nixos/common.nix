@@ -129,7 +129,7 @@
     algorithm = "zstd";
     memoryPercent = 50;
   };
-  # zram is cheap: swap idle anon pages before dropping file cache, reclaim earlier
+  # zram is cheap
   boot.kernel.sysctl = {
     "vm.swappiness" = 180;
     "vm.watermark_scale_factor" = 125;
