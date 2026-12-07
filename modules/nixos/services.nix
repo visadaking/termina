@@ -2,7 +2,11 @@
 {
   # memory pressure handling
   services.earlyoom.enable = false;
-  systemd.oomd.enable = true;
+  systemd.oomd = {
+    enable = true;
+    enableUserSlices = true;
+    enableSystemSlice = true;
+  };
 
   # limit persistent journal size
   services.journald.settings.Journal = {
