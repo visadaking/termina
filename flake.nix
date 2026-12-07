@@ -139,12 +139,15 @@
                 (final: prev: {
                   linuxPackages_cachyos-eac-bin = prev.linuxPackages_cachyos-eac-bin.extend (lpself: lpsuper: {
                     kernel = lpsuper.kernel.overrideAttrs (old: {
-                      # the binary package ships no depmod output, which makes the
-                      # initrd module closure fail to resolve any module
+                      # older packages keep modules in $out and ship no depmod
+                      # output; newer ones use a separate modules output and run
+                      # depmod themselves
                       nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.kmod ];
                       postInstall = (old.postInstall or "") + ''
-                        ver=$(basename "$out"/lib/modules/*)
-                        depmod -b "$out" -a "$ver"
+                        if [ -d "$out/lib/modules" ]; then
+                          ver=$(basename "$out"/lib/modules/*)
+                          depmod -b "$out" -a "$ver"
+                        fi
                       '';
                     });
                   });
