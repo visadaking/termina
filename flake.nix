@@ -320,9 +320,8 @@
       packages.${system} = {
         whyd = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/whyd.nix { };
         openal-win = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/openal-win.nix { };
-        simp1e-tokyo-night-storm =
-          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/simp1e-tokyo-night-storm.nix
-            { };
+        simp1e-cursors =
+          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/simp1e-cursors.nix { };
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;

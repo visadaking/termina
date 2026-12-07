@@ -6,7 +6,7 @@
 }:
 let
   # my own theme
-  simp1e-tokyo-night-storm = pkgs.callPackage ../../../pkgs/simp1e-tokyo-night-storm.nix { };
+  simp1e-cursors = pkgs.callPackage ../../../pkgs/simp1e-cursors.nix { };
   papirus-icon-theme-teal = pkgs.callPackage ../../../pkgs/papirus-icon-theme-teal.nix { };
 in
 {
@@ -26,8 +26,8 @@ in
       package = papirus-icon-theme-teal;
     };
     cursorTheme = {
-      name = "Simp1e-Tokyo-Night-Storm";
-      package = simp1e-tokyo-night-storm;
+      name = "Simp1e";
+      package = simp1e-cursors;
       size = 24;
     };
     gtk3.extraConfig = {
@@ -41,8 +41,8 @@ in
   # because of steam amazing support for wayland (no, they're both using X11/xwayland and GTK (hell) i had to set them the same cursor as wayland/plasma ¯\_(ツ)_/¯
   home.pointerCursor = {
     enable = true;
-    name = "Simp1e-Tokyo-Night-Storm";
-    package = simp1e-tokyo-night-storm;
+    name = "Simp1e";
+    package = simp1e-cursors;
     size = 24;
     gtk.enable = true;
     x11.enable = true;
@@ -75,7 +75,7 @@ in
       clickItemTo = "select";
       # wallpaper managed at runtime; declarative setting would override on each activation
       cursor = {
-        theme = "Simp1e-Tokyo-Night-Storm";
+        theme = "Simp1e";
         size = 24;
       };
       colorScheme = "TokyoNightStorm";

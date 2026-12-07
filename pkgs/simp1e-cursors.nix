@@ -5,14 +5,19 @@
   python3,
   librsvg,
   xcursorgen,
+  colorSchemes ? [
+    "Simp1e"
+    "Simp1e-Dark"
+  ],
 }:
 
-# Simp1e cursor theme (capitaine successor), Tokyo Night Storm color scheme.
+# Simp1e cursor theme (capitaine successor).
 # Built from the upstream simp1e source + pinned cursor-generator submodule.
-# Upstream scheme: src/color_schemes/Simp1e-Tokyo-Night-Storm.txt
-#   cursor bg #24283b (storm bg), outline #a9b1d6, accents from the tokyo night storm palette.
+# `colorSchemes` are upstream color scheme names from src/color_schemes, e.g.
+# "Simp1e" (white fill, black outline) and "Simp1e-Dark" (black fill, white
+# outline). All of them are installed so they can be picked in system settings.
 stdenvNoCC.mkDerivation {
-  pname = "simp1e-tokyo-night-storm";
+  pname = "simp1e-cursors";
   version = "0-unstable-2024-10-11";
 
   src = fetchFromGitLab {
@@ -46,8 +51,8 @@ stdenvNoCC.mkDerivation {
     rm -rf cursor-generator
     cp -a "$cursorGenerator" cursor-generator
 
-    # build only the Tokyo Night Storm scheme (right-handed cursors.svg template)
-    bash build.sh --include=cursors.svg,Simp1e-Tokyo-Night-Storm.txt
+    # build only the requested color schemes (right-handed cursors.svg template)
+    bash build.sh --include=cursors.svg,${lib.concatMapStringsSep "," (s: "${s}.txt") colorSchemes}
 
     runHook postBuild
   '';
@@ -55,12 +60,14 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p "$out/share/icons"
-    cp -a built_themes/Simp1e-Tokyo-Night-Storm "$out/share/icons/"
+    for theme in ${lib.escapeShellArgs colorSchemes}; do
+      cp -a "built_themes/$theme" "$out/share/icons/"
+    done
     runHook postInstall
   '';
 
   meta = {
-    description = "Simp1e cursors, Tokyo Night Storm color scheme";
+    description = "Simp1e cursors (${lib.concatStringsSep ", " colorSchemes})";
     homepage = "https://gitlab.com/cursors/simp1e";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
