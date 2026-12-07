@@ -30,7 +30,7 @@ in
     ./nixcord/nixcord.nix
     ./nixvim/nixvim.nix
     ./zed/zed.nix
-    ./ghostty/ghostty.nix
+    ./kitty/kitty.nix
     ./starship/starship.nix
     ./fastfetch/fastfetch.nix
     ./sable/sable.nix
@@ -197,7 +197,7 @@ in
   home.sessionVariables = {
     EDITOR = "nvim";
     BROWSER = "brave";
-    TERMINAL = "ghostty";
+    TERMINAL = "kitty";
     NH_FLAKE = "$HOME/Projects/termina";
     # disable speech-dispatcher integration in electron wrappers (avoids crashes, thank you discord.)
     NIXOS_SPEECH = "False";

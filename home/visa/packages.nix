@@ -83,7 +83,7 @@ in
     # direnv already enabled declaratively via programs.direnv (+ nix-direnv) in home/visa/default.nix
 
     # terminal/tools + configs to migrate
-    ghostty
+    kitty
     hyfetch
     starship
     cowsay
