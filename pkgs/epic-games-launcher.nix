@@ -9,11 +9,11 @@
 
 let
   pname = "epic-games-launcher";
-  version = "0.129.0+gd00e274";
+  version = "0.130.0+ge0f031e";
 
   src = fetchurl {
-    url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.129.0%2Bgd00e274/Linux/EpicGamesLauncher-x86_64.AppImage";
-    hash = "sha256-GNbM//lMC7ZaT5/EJAAeZCNjii0IC41T+TkiknMdBYo=";
+    url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.130.0%2Bge0f031e/Linux/EpicGamesLauncher-x86_64.AppImage";
+    hash = "sha256-90JImWtCgARa4uLMTEXJhZRioAm7LFW39KMuJ3DqYT4=";
   };
 
   contents = appimageTools.extract { inherit pname version src; };
