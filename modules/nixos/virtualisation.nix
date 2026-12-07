@@ -12,6 +12,8 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf cfg.enable {
+      boot.kernelModules = [ "kvm-amd" ];
+
       virtualisation.libvirtd = {
         enable = true;
         qemu = {
