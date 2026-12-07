@@ -58,6 +58,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    termina-dots = {
+      url = "github:visadaking/termina-dots";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     sable-next = {
       url = "https://git.sable.moe/SableClient/sable-next/archive/59ad24fc9a652fce8593cbda104dbaa151f0b9aa.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -94,6 +100,7 @@
       nixcord,
       sable-next,
       chaotic,
+      termina-dots,
       ...
     }:
     let
@@ -320,8 +327,7 @@
       packages.${system} = {
         whyd = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/whyd.nix { };
         openal-win = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/openal-win.nix { };
-        simp1e-cursors =
-          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/simp1e-cursors.nix { };
+        simp1e-cursors = termina-dots.packages.${system}.simp1e-cursors;
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;

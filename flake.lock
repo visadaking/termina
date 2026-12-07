@@ -463,6 +463,7 @@
         "sable-next": "sable-next",
         "sops-nix": "sops-nix",
         "sunshine-screen": "sunshine-screen",
+        "termina-dots": "termina-dots",
         "uad-ng": "uad-ng"
       }
     },
@@ -573,6 +574,29 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "termina-dots": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796685635,
+        "narHash": "sha256-SXR0kXe15psLhDKBQUVrOo/GVJxRJRUtkak1P2yRDAE=",
+        "owner": "visadaking",
+        "repo": "termina-dots",
+        "rev": "8c46d1ed3bc52de0966e87c62666b1119042e017",
+        "type": "github"
+      },
+      "original": {
+        "owner": "visadaking",
+        "repo": "termina-dots",
         "type": "github"
       }
     },

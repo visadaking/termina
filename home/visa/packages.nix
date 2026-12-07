@@ -9,7 +9,7 @@ in
     kdePackages.breeze-icons
     (callPackage ../../pkgs/papirus-icon-theme-teal.nix { })
     (callPackage ../../pkgs/plasma-smart-video-wallpaper-reborn.nix { })
-    # (cursor theme: Simp1e white via plasma/plasma.nix, pkgs/simp1e-cursors.nix)
+    # (cursor theme: Simp1e Tokyo Night Storm (dark) + White via plasma/plasma.nix, termina-dots packages.simp1e-cursors)
 
     # browsers
 
