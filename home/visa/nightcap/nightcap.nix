@@ -9,7 +9,6 @@
         if [ ! -f "$dir/fflags.json" ]; then
           $DRY_RUN_CMD cat > "$dir/fflags.json" << 'JSON'
     {
-      "FFlagDebugDisplayFPS": true,
       "DFFlagReduceCPUWhenBG": true,
       "FIntRobloxGuiBlurIntensity": 0,
       "DFFlagEnableMeshPreloading": true,
