@@ -9,6 +9,7 @@
 let
   # my own theme
   simp1e-cursors = inputs.termina-dots.packages.${system}.simp1e-cursors;
+  termina-gtk-theme = inputs.termina-dots.packages.${system}.termina-gtk-theme;
   papirus-icon-theme-teal = pkgs.callPackage ../../../pkgs/papirus-icon-theme-teal.nix { };
 in
 {
@@ -16,12 +17,8 @@ in
   gtk = {
     enable = true;
     theme = {
-      name = "Tokyonight-Dark-B";
-      package = pkgs.tokyonight-gtk-theme.override {
-        colorVariants = [ "dark" ];
-        themeVariants = [ "default" ];
-        tweakVariants = [ "storm" ];
-      };
+      name = "Termina";
+      package = termina-gtk-theme;
     };
     iconTheme = {
       name = "Papirus-Dark";
@@ -66,10 +63,8 @@ in
   xdg.dataFile."plasma/desktoptheme/termina".source = ../../../assets/plasma/desktoptheme/termina;
 
   # Plasma color schemes (from termina-dots)
-  xdg.dataFile."color-schemes/TokyoNight.colors".source =
-    ../../../assets/plasma/color-schemes/TokyoNight.colors;
-  xdg.dataFile."color-schemes/TokyoNightStorm.colors".source =
-    ../../../assets/plasma/color-schemes/TokyoNightStorm.colors;
+  xdg.dataFile."color-schemes/Termina.colors".source =
+    ../../../assets/plasma/color-schemes/Termina.colors;
 
   # plasma manager
   # keybinds
@@ -83,11 +78,9 @@ in
         theme = "Simp1e-Tokyo-Night-White";
         size = 24;
       };
-      colorScheme = "TokyoNightStorm";
+      colorScheme = "Termina";
       # breeze, but the task indicator line sits under the app icon
       theme = "termina";
-      # tokyo night
-      # tokyo night but my own version
     };
     shortcuts = {
       ksmserver."Lock Session" = "Meta+Esc";

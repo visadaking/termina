@@ -67,7 +67,7 @@ in
   };
 
   # Telegram Desktop theme generated to match current KDE Plasma colors (apply in Telegram settings)
-  xdg.dataFile."TelegramDesktop/tdata/themes/TokyoNightStormPlasma.tdesktop-theme".source =
-    ../../../assets/telegram/TokyoNightStormPlasma.tdesktop-theme;
+  xdg.dataFile."TelegramDesktop/tdata/themes/Termina.tdesktop-theme".source =
+    ../../../assets/telegram/Termina.tdesktop-theme;
 
 }

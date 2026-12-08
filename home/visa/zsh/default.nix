@@ -3,7 +3,7 @@ let
   homeDir = config.home.homeDirectory;
   aliases = import ./aliases.nix { inherit homeDir; };
   functions = import ./functions.nix { inherit homeDir; };
-  # TokyoNight Storm-ish shell colors
+  # Termina shell colors
   tn = {
     fg = "#c0caf5";
     comment = "#565f89";
@@ -43,7 +43,7 @@ in
       zstyle ':completion:*' menu select
       zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
 
-      # TokyoNight-themed syntax highlighting / autosuggestions
+      # Termina-themed syntax highlighting / autosuggestions
       typeset -A ZSH_HIGHLIGHT_STYLES
       ZSH_HIGHLIGHT_STYLES[default]="fg=${tn.fg}"
       ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${tn.red}"

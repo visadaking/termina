@@ -5,7 +5,6 @@ in
 {
   home.packages = with pkgs; [
     # themes
-    tokyonight-gtk-theme
     kdePackages.breeze-icons
     (callPackage ../../pkgs/papirus-icon-theme-teal.nix { })
     (callPackage ../../pkgs/plasma-smart-video-wallpaper-reborn.nix { })
@@ -109,8 +108,5 @@ in
     # AppImages (appimage-run doesn't work but don't remove it)
     appimage-run
 
-    # fonts/themes helpers (add your Tokyo Night/cursor/font packages here as needed)
-    # tokyonight-gtk-theme
-    # (cursor/font packages vary; search: nix search nixpkgs tokyo night)
   ];
 }

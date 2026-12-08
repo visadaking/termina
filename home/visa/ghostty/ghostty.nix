@@ -1,7 +1,7 @@
 { ... }:
 {
   xdg.configFile."ghostty/config".text = ''
-    # TokyoNight Storm palette
+    # Termina palette
     background = #24283b
     foreground = #c0caf5
     background-opacity = 0.88

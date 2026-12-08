@@ -1,7 +1,7 @@
 { ... }:
 {
-  xdg.configFile."kitty/themes/noctalia.conf".text = ''
-    # Tokyo Night Storm palette for Kitty.
+  xdg.configFile."kitty/themes/termina.conf".text = ''
+    # Termina palette for Kitty.
 
     foreground              #c0caf5
     background              #24283b
@@ -45,7 +45,7 @@
     cursor_trail 1
     window_padding_width 8 10
 
-    include themes/noctalia.conf
+    include themes/termina.conf
 
     hide_window_decorations no
     background_opacity 0.88
