@@ -65,7 +65,6 @@
 
     tab_bar_style powerline
     tab_powerline_style slanted
-    tab_bar_edge bottom
     tab_title_template "{index}: {title}"
 
     # clipboard / tabs / windows
