@@ -229,7 +229,6 @@
                       lazygit
                       llama-cpp
                       mediainfo
-                      mission-center
                       moonlight-qt
                       mpv
                       mupen64plus
@@ -262,7 +261,6 @@
                       stoat-desktop
                       telegram-desktop
                       tokei
-                      tokyonight-gtk-theme
                       typos
                       umu-launcher
                       unrar-free
