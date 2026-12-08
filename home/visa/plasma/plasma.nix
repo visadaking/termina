@@ -62,7 +62,7 @@ in
     force = false;
   };
 
-  # Plasma style: Breeze fallback, only the task manager svg comes from Layan
+  # Plasma style: Breeze fallback, only the task manager svg is overridden
   xdg.dataFile."plasma/desktoptheme/termina".source = ../../../assets/plasma/desktoptheme/termina;
 
   # Plasma color schemes (from termina-dots)
@@ -84,7 +84,7 @@ in
         size = 24;
       };
       colorScheme = "TokyoNightStorm";
-      # breeze + layan task indicators (line under the app icon)
+      # breeze, but the task indicator line sits under the app icon
       theme = "termina";
       # tokyo night
       # tokyo night but my own version
