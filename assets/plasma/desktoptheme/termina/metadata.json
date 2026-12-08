@@ -5,7 +5,7 @@
                 "Name": "visa"
             }
         ],
-        "Description": "Breeze with the task indicator at the bottom",
+        "Description": "Breeze with the task indicator at the bottom and a flat notification header",
         "EnabledByDefault": true,
         "Id": "termina",
         "License": "LGPL 2.1+",
