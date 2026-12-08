@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "visa"
+            }
+        ],
+        "Description": "Breeze with Layan task indicators at the bottom",
+        "EnabledByDefault": true,
+        "Id": "termina",
+        "License": "GPL 3.0",
+        "Name": "termina",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
