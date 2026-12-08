@@ -53,6 +53,7 @@ in
     freac # audio converter (org.freac.freac)
     kdePackages.filelight
     kdePackages.plasma-systemmonitor
+    kdePackages.kcalc # calculator
     qbittorrent
     netbird-ui
 
