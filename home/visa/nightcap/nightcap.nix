@@ -9,10 +9,12 @@
         if [ ! -f "$dir/fflags.json" ]; then
           $DRY_RUN_CMD cat > "$dir/fflags.json" << 'JSON'
     {
+      "FFlagDebugDisplayFPS": true,
       "DFFlagReduceCPUWhenBG": true,
-      "FIntFRMMaxGrassDistance": 0,
-      "FIntFRMMinGrassDistance": 0,
-      "FIntRobloxGuiBlurIntensity": 0
+      "FIntRobloxGuiBlurIntensity": 0,
+      "DFFlagEnableMeshPreloading": true,
+      "DFFlagEnableTexturePreloading": true,
+      "DFFlagEnableSoundPreloading": true
     }
     JSON
         fi
@@ -21,6 +23,12 @@
     graphics:
       frame_rate_limit: display
       vsync: off
+    input:
+      raw_mouse: true
+      system_cursor: true
+    overlay:
+      ping: true
+      position: top_right
     YAML
         fi
   '';
