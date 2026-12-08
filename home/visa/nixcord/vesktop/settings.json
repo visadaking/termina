@@ -1,5 +1,5 @@
 {
-    "discordBranch": "stable",
+    "discordBranch": "canary",
     "hardwareAcceleration": true,
     "hardwareVideoAcceleration": false,
     "hardwareVideoEncoding": false,
