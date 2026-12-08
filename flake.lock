@@ -203,11 +203,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796622836,
-        "narHash": "sha256-8FyObXui+NKn0uHg6QN2mTCMTzxuW+tgpJwQGrcgNQM=",
+        "lastModified": 1796712940,
+        "narHash": "sha256-Pszg6cTTUiXULnKRAZ6andMSc1+aXjhbdqOsGQHXR30=",
         "owner": "CoderDayton",
         "repo": "nightcap",
-        "rev": "b0197f7065c6279df273234191a86dbd987e555e",
+        "rev": "fec3a6ed4034d475389ffa9db8363971e5917e75",
         "type": "github"
       },
       "original": {
