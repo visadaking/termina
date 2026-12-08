@@ -1,4 +1,23 @@
-{ ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  vencordBase = builtins.fromJSON (builtins.readFile ./vesktop/settings/settings.json);
+  vencordSettings = vencordBase // {
+    plugins = vencordBase.plugins // {
+      webScreenShareFixes = {
+        enabled = true;
+      };
+    };
+  };
+  vencordSettingsFile = pkgs.writeText "vesktop-vencord-settings.json" (
+    builtins.toJSON vencordSettings
+  );
+  vesktopSettingsDir = "${config.programs.nixcord.vesktop.configDir}/settings";
+in
 {
   programs.nixcord = {
     enable = true;
@@ -11,19 +30,19 @@
     };
 
     # Preserve existing Vencord settings/plugins exactly, plus screen share fixes
-    extraConfig =
-      let
-        base = builtins.fromJSON (builtins.readFile ./vesktop/settings/settings.json);
-      in
-      base
-      // {
-        plugins = base.plugins // {
-          webScreenShareFixes = {
-            enabled = true;
-          };
-        };
-      };
+    extraConfig = vencordSettings;
   };
+
+  # nixcord links Vencord settings into the store, which makes them read-only
+  # and stops Vesktop from saving changes. Keep a writable copy instead.
+  home.file."${vesktopSettingsDir}/settings.json".enable = false;
+  home.activation.vesktopVencordSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    target="${vesktopSettingsDir}/settings.json"
+    if [ ! -e "$target" ] || [ -L "$target" ]; then
+      $DRY_RUN_CMD ${pkgs.coreutils}/bin/rm -f "$target"
+      $DRY_RUN_CMD ${pkgs.coreutils}/bin/install -D -m 644 ${vencordSettingsFile} "$target"
+    fi
+  '';
 
   # Keep custom desktop entry (middle-click autoscroll + icon)
   xdg.desktopEntries.vesktop = {
