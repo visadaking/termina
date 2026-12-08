@@ -327,7 +327,7 @@
       packages.${system} = {
         whyd = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/whyd.nix { };
         openal-win = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/openal-win.nix { };
-        simp1e-cursors = termina-dots.packages.${system}.simp1e-cursors;
+        termina-cursors = termina-dots.packages.${system}.termina-cursors;
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;

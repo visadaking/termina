@@ -8,7 +8,7 @@
 }:
 let
   # my own theme
-  simp1e-cursors = inputs.termina-dots.packages.${system}.simp1e-cursors;
+  termina-cursors = inputs.termina-dots.packages.${system}.termina-cursors;
   termina-gtk-theme = inputs.termina-dots.packages.${system}.termina-gtk-theme;
   papirus-icon-theme-teal = pkgs.callPackage ../../../pkgs/papirus-icon-theme-teal.nix { };
 in
@@ -25,8 +25,8 @@ in
       package = papirus-icon-theme-teal;
     };
     cursorTheme = {
-      name = "Simp1e-Tokyo-Night-White";
-      package = simp1e-cursors;
+      name = "Termina-Morning";
+      package = termina-cursors;
       size = 24;
     };
     gtk3.extraConfig = {
@@ -40,8 +40,8 @@ in
   # because of steam amazing support for wayland (no, they're both using X11/xwayland and GTK (hell) i had to set them the same cursor as wayland/plasma ¯\_(ツ)_/¯
   home.pointerCursor = {
     enable = true;
-    name = "Simp1e-Tokyo-Night-White";
-    package = simp1e-cursors;
+    name = "Termina-Morning";
+    package = termina-cursors;
     size = 24;
     gtk.enable = true;
     x11.enable = true;
@@ -75,7 +75,7 @@ in
       clickItemTo = "select";
       # wallpaper managed at runtime; declarative setting would override on each activation
       cursor = {
-        theme = "Simp1e-Tokyo-Night-White";
+        theme = "Termina-Morning";
         size = 24;
       };
       colorScheme = "Termina";

@@ -8,7 +8,7 @@ in
     kdePackages.breeze-icons
     (callPackage ../../pkgs/papirus-icon-theme-teal.nix { })
     (callPackage ../../pkgs/plasma-smart-video-wallpaper-reborn.nix { })
-    # (cursor theme: Simp1e Tokyo Night White (default) + Storm via plasma/plasma.nix, termina-dots packages.simp1e-cursors)
+    # (cursor theme: Termina Morning by default + Termina Night via plasma/plasma.nix, termina-dots packages.termina-cursors)
 
     # browsers
 
