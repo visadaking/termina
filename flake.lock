@@ -587,11 +587,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796759334,
-        "narHash": "sha256-rjP/FZ1m2k2ZCQXD/H5ErOKyuO/P2mkGBmE0bmLj3As=",
+        "lastModified": 1796760424,
+        "narHash": "sha256-oRIyyUOlIWwE8YBbAoSBWd5d8BDvXrJINysyGZONNrY=",
         "owner": "visadaking",
         "repo": "termina-dots",
-        "rev": "cbc565d488270ce40d099c5aa54c2d961c601f62",
+        "rev": "1745d6789b766f81e81c1421f60126da43e21663",
         "type": "github"
       },
       "original": {
