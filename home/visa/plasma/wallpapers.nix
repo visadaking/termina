@@ -46,7 +46,7 @@ in
     ../../../assets/wallpapers/termina-2-slytherin-anime.jpg;
   home.file."Videos/Live Wallpapers/default.mp4".source = ../../../assets/live-wallpapers/default.mp4;
 
-  # wallpaper rotation (every two hours)
+  # wallpaper rotation (every hour)
   home.file.".local/bin/plasma-wallpaper-rotate".source = rotateWallpaper;
 
   systemd.user.services.plasma-wallpaper-rotate = {
@@ -58,10 +58,10 @@ in
   };
 
   systemd.user.timers.plasma-wallpaper-rotate = {
-    Unit.Description = "Rotate the Plasma desktop wallpaper every two hours";
+    Unit.Description = "Rotate the Plasma desktop wallpaper every hour";
     Timer = {
       OnBootSec = "5min";
-      OnUnitActiveSec = "2h";
+      OnUnitActiveSec = "1h";
     };
     Install.WantedBy = [ "timers.target" ];
   };
