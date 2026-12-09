@@ -32,8 +32,5 @@
 
   # wallpapers (runtime switch, Plasma 6)
   wallpaper-ergo = "plasma-apply-wallpaperimage \"${homeDir}/Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png\"";
-  wallpaper-715139 = "plasma-apply-wallpaperimage \"${homeDir}/Pictures/Wallpapers/715139.jpg\"";
-  wallpaper-lain-suburban = "plasma-apply-wallpaperimage \"${homeDir}/Pictures/Wallpapers/lain-suburban-cool-blue-wallhaven-xelyx3.jpg\"";
-  wallpaper-overcast-powerlines = "plasma-apply-wallpaperimage \"${homeDir}/Pictures/Wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg\"";
   wallpaper-ergo-ne782l = "plasma-apply-wallpaperimage \"${homeDir}/Pictures/Wallpapers/ergo-proxy-ne782l-2500x1406.jpg\"";
 }
