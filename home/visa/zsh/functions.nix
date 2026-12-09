@@ -11,7 +11,7 @@
 
   termina() {
     case "''${1:-}" in
-      status) shift; git -C "${homeDir}/Projects/termina" status "$@" ;;
+      status) shift; git -C "${homeDir}/Projects/nix/termina" status "$@" ;;
       *) echo "usage: termina status" >&2; return 2 ;;
     esac
   }

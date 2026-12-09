@@ -68,7 +68,7 @@ in
 
   # repo remotes
   home.activation.ensureTerminaRemotes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    repo="/home/visa/Projects/termina"
+    repo="/home/visa/Projects/nix/termina"
     if [ -d "$repo/.git" ]; then
       ${pkgs.git}/bin/git -C "$repo" remote get-url rond >/dev/null 2>&1 \
         || ${pkgs.git}/bin/git -C "$repo" remote add rond https://git.rond.cc/visa/termina.git
@@ -198,7 +198,7 @@ in
     EDITOR = "nvim";
     BROWSER = "brave";
     TERMINAL = "kitty";
-    NH_FLAKE = "$HOME/Projects/termina";
+    NH_FLAKE = "$HOME/Projects/nix/termina";
     # disable speech-dispatcher integration in electron wrappers (avoids crashes, thank you discord.)
     NIXOS_SPEECH = "False";
     JAVA_HOME = "${pkgs.jdk17.home}";

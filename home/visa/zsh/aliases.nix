@@ -1,25 +1,25 @@
 # Portable shell aliases shared by zsh and bash.
 { homeDir, ... }:
 {
-  t-edit = "nvim ${homeDir}/Projects/termina";
-  t-check = "nix flake check ${homeDir}/Projects/termina";
-  t-dry = "sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/termina#termina";
-  t-switch = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/termina#termina";
-  t-eac = "sudo nixos-rebuild switch --specialisation eac --flake ${homeDir}/Projects/termina#termina";
-  t-boot = "sudo nixos-rebuild boot --flake ${homeDir}/Projects/termina#termina";
+  t-edit = "nvim ${homeDir}/Projects/nix/termina";
+  t-check = "nix flake check ${homeDir}/Projects/nix/termina";
+  t-dry = "sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/nix/termina#termina";
+  t-switch = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/nix/termina#termina";
+  t-eac = "sudo nixos-rebuild switch --specialisation eac --flake ${homeDir}/Projects/nix/termina#termina";
+  t-boot = "sudo nixos-rebuild boot --flake ${homeDir}/Projects/nix/termina#termina";
   t-roll = "sudo nixos-rebuild switch --rollback";
-  t-syu = "nix flake update --flake ${homeDir}/Projects/termina && nix flake check ${homeDir}/Projects/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/termina#termina && sudo nixos-rebuild boot --flake ${homeDir}/Projects/termina#termina";
-  t-update = "nix flake update --flake ${homeDir}/Projects/termina";
-  t-update-input = "f(){ nix flake lock --update-input \"\${1:?usage: t-update-input <input>}\" ${homeDir}/Projects/termina; }; f";
-  t-test = "nix flake check ${homeDir}/Projects/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/termina#termina";
-  t-status = "git -C ${homeDir}/Projects/termina status -sb && echo '--- remotes ---' && git -C ${homeDir}/Projects/termina remote -v && echo '--- recent ---' && git -C ${homeDir}/Projects/termina log --oneline --decorate -5";
-  t-log = "git -C ${homeDir}/Projects/termina log --oneline --decorate -10";
-  t-push = "git -C ${homeDir}/Projects/termina push";
-  t-backup = "f(){ r=0; for remote in origin rond codeberg; do echo \"==> $remote\"; git -C ${homeDir}/Projects/termina push $remote main || r=1; done; return $r; }; f";
+  t-syu = "nix flake update --flake ${homeDir}/Projects/nix/termina && nix flake check ${homeDir}/Projects/nix/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/nix/termina#termina && sudo nixos-rebuild boot --flake ${homeDir}/Projects/nix/termina#termina";
+  t-update = "nix flake update --flake ${homeDir}/Projects/nix/termina";
+  t-update-input = "f(){ nix flake lock --update-input \"\${1:?usage: t-update-input <input>}\" ${homeDir}/Projects/nix/termina; }; f";
+  t-test = "nix flake check ${homeDir}/Projects/nix/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/nix/termina#termina";
+  t-status = "git -C ${homeDir}/Projects/nix/termina status -sb && echo '--- remotes ---' && git -C ${homeDir}/Projects/nix/termina remote -v && echo '--- recent ---' && git -C ${homeDir}/Projects/nix/termina log --oneline --decorate -5";
+  t-log = "git -C ${homeDir}/Projects/nix/termina log --oneline --decorate -10";
+  t-push = "git -C ${homeDir}/Projects/nix/termina push";
+  t-backup = "f(){ r=0; for remote in origin rond codeberg; do echo \"==> $remote\"; git -C ${homeDir}/Projects/nix/termina push $remote main || r=1; done; return $r; }; f";
   t-pushall = "t-backup";
-  t-pull = "git -C ${homeDir}/Projects/termina pull --ff-only";
+  t-pull = "git -C ${homeDir}/Projects/nix/termina pull --ff-only";
   # usage: t-commit "message"  (stages tracked changes in termina repo)
-  t-commit = "f(){ git -C ${homeDir}/Projects/termina add -A && git -C ${homeDir}/Projects/termina commit -m \"\${1:?usage: t-commit \\\"message\\\"}\"; }; f";
+  t-commit = "f(){ git -C ${homeDir}/Projects/nix/termina add -A && git -C ${homeDir}/Projects/nix/termina commit -m \"\${1:?usage: t-commit \\\"message\\\"}\"; }; f";
   # strict DNS kept; temporary captive-portal workaround (runtime-only, no rebuild/degrade). usage: t-dns-relax wlan0
   t-dns-relax = "f(){ i=\${1:?usage: t-dns-relax <iface> (nmcli device status)}; sudo resolvectl dns \"$i\" '' && sudo resolvectl dnsovertls \"$i\" no && sudo resolvectl dnssec \"$i\" no && echo relaxed: $i; }; f";
   t-dns-revert = "f(){ i=\${1:?usage: t-dns-revert <iface>}; sudo resolvectl revert \"$i\" && echo reverted: $i; }; f";

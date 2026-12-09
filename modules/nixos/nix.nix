@@ -42,7 +42,7 @@
       enable = true;
       extraArgs = "--keep-since 14d --keep 5";
     };
-    flake = "/home/visa/Projects/termina";
+    flake = "/home/visa/Projects/nix/termina";
   };
 
   # nix-index-database + comma are used instead

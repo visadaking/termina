@@ -12,7 +12,7 @@
         data_dir="$HOME/.local/share/qBittorrent"
         engines_dir="$data_dir/nova3/engines"
         conf="$qb_dir/qBittorrent.conf"
-        secrets="${config.home.homeDirectory}/Projects/termina/secrets/qBittorrent.secrets.conf"
+        secrets="${config.home.homeDirectory}/Projects/nix/termina/secrets/qBittorrent.secrets.conf"
         $DRY_RUN_CMD mkdir -p "$engines_dir"
 
         if [ ! -e "$conf" ]; then
