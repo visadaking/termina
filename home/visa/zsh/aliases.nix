@@ -8,7 +8,6 @@
   # escape hatch if nh misbehaves
   t-switch-raw = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/nix/termina#termina";
   t-dry = "nh os build ${homeDir}/Projects/nix/termina#termina";
-  t-test = "nh os test ${homeDir}/Projects/nix/termina#termina";
   t-boot = "nh os boot ${homeDir}/Projects/nix/termina#termina";
   t-clean = "nh clean all";
   t-eac = "sudo nixos-rebuild switch --specialisation eac --flake ${homeDir}/Projects/nix/termina#termina";
@@ -22,7 +21,6 @@
   t-log = "git -C ${homeDir}/Projects/nix/termina log --oneline --decorate -10";
   t-push = "git -C ${homeDir}/Projects/nix/termina push";
   t-backup = "f(){ r=0; for remote in origin rond codeberg; do echo \"==> $remote\"; git -C ${homeDir}/Projects/nix/termina push $remote main || r=1; done; return $r; }; f";
-  t-pushall = "t-backup";
   t-pull = "git -C ${homeDir}/Projects/nix/termina pull --ff-only";
   # usage: t-commit "message"  (stages tracked changes in termina repo)
   t-commit = "f(){ git -C ${homeDir}/Projects/nix/termina add -A && git -C ${homeDir}/Projects/nix/termina commit -m \"\${1:?usage: t-commit \\\"message\\\"}\"; }; f";

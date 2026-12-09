@@ -120,5 +120,5 @@ echo
 echo "Install command finished."
 echo "Post-install (first boot):"
 echo "  - Log in as the configured user, verify network/display/audio."
-echo "  - In ~/Projects/nix/termina (or repo path): git remote -v, git status, then run t-test / t-switch as needed."
+echo "  - In ~/Projects/nix/termina (or repo path): git remote -v, git status, then run t-check / t-switch as needed."
 echo "  - Set/change passwords and any secrets manually (never stored in this repo)."
