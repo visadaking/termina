@@ -3,15 +3,21 @@
 {
   t-edit = "nvim ${homeDir}/Projects/nix/termina";
   t-check = "nix flake check ${homeDir}/Projects/nix/termina";
-  t-dry = "sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/nix/termina#termina";
-  t-switch = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/nix/termina#termina";
+  # nh wraps nixos-rebuild: shows the package diff and prunes old generations
+  t-switch = "nh os switch ${homeDir}/Projects/nix/termina#termina";
+  # escape hatch if nh misbehaves
+  t-switch-raw = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/nix/termina#termina";
+  t-dry = "nh os build ${homeDir}/Projects/nix/termina#termina";
+  t-test = "nh os test ${homeDir}/Projects/nix/termina#termina";
+  t-boot = "nh os boot ${homeDir}/Projects/nix/termina#termina";
+  t-clean = "nh clean all";
   t-eac = "sudo nixos-rebuild switch --specialisation eac --flake ${homeDir}/Projects/nix/termina#termina";
-  t-boot = "sudo nixos-rebuild boot --flake ${homeDir}/Projects/nix/termina#termina";
   t-roll = "sudo nixos-rebuild switch --rollback";
-  t-syu = "nix flake update --flake ${homeDir}/Projects/nix/termina && nix flake check ${homeDir}/Projects/nix/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/nix/termina#termina && sudo nixos-rebuild boot --flake ${homeDir}/Projects/nix/termina#termina";
+  t-syu = "nix flake update --flake ${homeDir}/Projects/nix/termina && nix flake check ${homeDir}/Projects/nix/termina && nh os boot ${homeDir}/Projects/nix/termina#termina";
   t-update = "nix flake update --flake ${homeDir}/Projects/nix/termina";
   t-update-input = "f(){ nix flake lock --update-input \"\${1:?usage: t-update-input <input>}\" ${homeDir}/Projects/nix/termina; }; f";
-  t-test = "nix flake check ${homeDir}/Projects/nix/termina && sudo nixos-rebuild dry-build --flake ${homeDir}/Projects/nix/termina#termina";
+  # usage: t-dots "message"  (commit + push dots, bump termina lock, switch)
+  t-dots = "f(){ git -C ${homeDir}/Projects/nix/termina-dots add -A && git -C ${homeDir}/Projects/nix/termina-dots commit -m \"\${1:?usage: t-dots \\\"message\\\"}\" && git -C ${homeDir}/Projects/nix/termina-dots push origin main && git -C ${homeDir}/Projects/nix/termina-dots push rond main && nix flake update --flake ${homeDir}/Projects/nix/termina termina-dots && git -C ${homeDir}/Projects/nix/termina add flake.lock && git -C ${homeDir}/Projects/nix/termina commit -m \"\$1\" && git -C ${homeDir}/Projects/nix/termina push origin main && nh os switch ${homeDir}/Projects/nix/termina#termina; }; f";
   t-status = "git -C ${homeDir}/Projects/nix/termina status -sb && echo '--- remotes ---' && git -C ${homeDir}/Projects/nix/termina remote -v && echo '--- recent ---' && git -C ${homeDir}/Projects/nix/termina log --oneline --decorate -5";
   t-log = "git -C ${homeDir}/Projects/nix/termina log --oneline --decorate -10";
   t-push = "git -C ${homeDir}/Projects/nix/termina push";
