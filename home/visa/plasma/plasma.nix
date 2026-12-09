@@ -25,7 +25,7 @@ in
       package = papirus-icon-theme-teal;
     };
     cursorTheme = {
-      name = "Termina-Morning";
+      name = "Termina-Night";
       package = termina-cursors;
       size = 24;
     };
@@ -41,7 +41,7 @@ in
   # because of steam amazing support for wayland (no, they're both using X11/xwayland and GTK (hell) i had to set them the same cursor as wayland/plasma ¯\_(ツ)_/¯
   home.pointerCursor = {
     enable = true;
-    name = "Termina-Morning";
+    name = "Termina-Night";
     package = termina-cursors;
     size = 24;
     gtk.enable = true;
@@ -76,7 +76,7 @@ in
       clickItemTo = "select";
       # wallpaper managed at runtime; declarative setting would override on each activation
       cursor = {
-        theme = "Termina-Morning";
+        theme = "Termina-Night";
         size = 24;
       };
       colorScheme = "Termina";
