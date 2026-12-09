@@ -97,13 +97,4 @@ vm-on           # enable vm/kvm
 vm-off          # disable vm/kvm
 ```
 
-## netbird & tailscale
-
-disabled by default, otherwise it's fine:
-
-```sh
-netup        # start
-netup off    # stop
-```
-
 
