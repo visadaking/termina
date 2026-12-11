@@ -117,6 +117,7 @@ stdenv.mkDerivation {
     Name=Discord Phoenix
     Comment=Discord's native client
     Exec=discord-phoenix %U
+    Icon=discord
     Terminal=false
     Type=Application
     Categories=Network;InstantMessaging;
