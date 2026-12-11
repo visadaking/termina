@@ -9,7 +9,7 @@
   t-switch-raw = "sudo nixos-rebuild switch --flake ${homeDir}/Projects/nix/termina#termina";
   t-dry = "nh os build ${homeDir}/Projects/nix/termina#termina";
   t-boot = "nh os boot ${homeDir}/Projects/nix/termina#termina";
-  # boot the stock kernel (no lockdown/eac), then reboot
+  # stock kernel (no eac)
   t-normal = "sudo nixos-rebuild boot --specialisation normal --flake ${homeDir}/Projects/nix/termina#termina";
   t-clean = "nh clean all";
   t-roll = "sudo nixos-rebuild switch --rollback";

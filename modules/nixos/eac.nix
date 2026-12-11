@@ -5,9 +5,7 @@
   ...
 }:
 {
-  # cachyos EAC kernel as the daily driver. fortnite's easy anti-cheat
-  # (linux v2) checks lockdown, signed modules, kexec and the iommu params at
-  # boot, so they are always on instead of behind a specialisation.
+  # eac kernel. lockdown/sig_enforce/kexec/iommu are what eac checks at boot.
 
   chaotic.cachyos-eac.enable = true;
 
@@ -72,9 +70,7 @@
     })
   ];
 
-  # escape hatch: stock nixpkgs kernel without lockdown/signature enforcement,
-  # for the day you need unsigned modules or kexec. boot into it with
-  # `t-normal`, then reboot. the normal kernel is not EAC-capable.
+  # stock kernel, no lockdown/sig_enforce. t-normal + reboot. not eac-capable.
   specialisation.normal.configuration = { lib, pkgs, ... }: {
     boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
     boot.kernelParams = lib.mkForce [ ];
