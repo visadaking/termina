@@ -13,7 +13,7 @@ in
     # browsers
 
     # comms
-    discord # electron fallback
+    discord-canary # electron fallback
     vesktop # discord client with vencord built in
     fluxer-canary-bin
     sable
