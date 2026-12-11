@@ -108,6 +108,7 @@ stdenv.mkDerivation {
         libdrm
         gtk3
       ]}" \
+      --set-default LIBVA_DRIVERS_PATH /run/opengl-driver/lib/dri \
       --run 'if [ -z "''${VK_DRIVER_FILES:-}''${VK_ICD_FILENAMES:-}" ] && [ -d /run/opengl-driver/share/vulkan/icd.d ]; then VK_DRIVER_FILES=$(printf "%s:" /run/opengl-driver/share/vulkan/icd.d/*.json); export VK_DRIVER_FILES="''${VK_DRIVER_FILES%:}"; fi'
 
     install -d "$out/share/applications"
