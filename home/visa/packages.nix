@@ -73,7 +73,6 @@ in
     jdk17
     cargo-tauri
     rustup
-    nh # Nix helper
     speedtest-cli
     # amdgpu stuff
     amdgpu_top

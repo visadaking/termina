@@ -10,7 +10,6 @@
   t-dry = "nh os build ${homeDir}/Projects/nix/termina#termina";
   t-boot = "nh os boot ${homeDir}/Projects/nix/termina#termina";
   t-clean = "nh clean all";
-  t-eac = "sudo nixos-rebuild switch --specialisation eac --flake ${homeDir}/Projects/nix/termina#termina";
   t-roll = "sudo nixos-rebuild switch --rollback";
   t-syu = "nix flake update --flake ${homeDir}/Projects/nix/termina && nix flake check ${homeDir}/Projects/nix/termina && nh os boot ${homeDir}/Projects/nix/termina#termina";
   t-update = "nix flake update --flake ${homeDir}/Projects/nix/termina";

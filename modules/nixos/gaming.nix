@@ -11,7 +11,6 @@ in
     enable = true;
     remotePlay.openFirewall = false;
     dedicatedServer.openFirewall = false;
-    gamescopeSession.enable = false;
     # declarative compatibility
     # ProtonPlus is no longer used; compatibility tools are declarative.
     extraCompatPackages = with pkgs; [

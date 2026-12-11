@@ -1,7 +1,6 @@
 { lib, pkgs, ... }:
 {
   # memory pressure handling
-  services.earlyoom.enable = false;
   systemd.oomd = {
     enable = true;
     enableUserSlices = true;

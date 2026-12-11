@@ -65,7 +65,7 @@ in
 
   # Plasma color schemes (from termina-dots)
   xdg.dataFile."color-schemes/Termina.colors".source =
-    ../../../assets/plasma/color-schemes/Termina.colors;
+    "${inputs.termina-dots}/plasma/color-schemes/Termina.colors";
 
   # plasma manager
   # keybinds

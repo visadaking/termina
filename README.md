@@ -65,7 +65,6 @@ t-dry           # build without activating
 t-check         # flake check
 t-clean         # gc old generations + optimise store
 t-roll          # roll back to previous generation
-t-eac           # switch into the eac specialisation
 # t-switch-raw # plain nixos-rebuild switch, if nh misbehaves
 
 # updates

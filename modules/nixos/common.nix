@@ -13,8 +13,6 @@
   boot.loader.timeout = 1;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
-  # mainline latest kernel
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   systemd.settings.Manager.DefaultTimeoutStopSec = "20s";
   systemd.user.settings.Manager.DefaultTimeoutStopSec = "20s";
@@ -102,9 +100,6 @@
     enable = true;
     binfmt = true;
   };
-
-  # i don't have a printer
-  services.printing.enable = false;
 
   # AMD
   hardware.graphics = {

@@ -5,27 +5,51 @@
   ...
 }:
 {
-  # cachyos EAC kernel + the boot-time lockdown/signature requirements that
-  # easy anti-cheat (linux v2) checks. used by fortnite.
+  # cachyos EAC kernel as the daily driver. fortnite's easy anti-cheat
+  # (linux v2) checks lockdown, signed modules, kexec and the iommu params at
+  # boot, so they are always on instead of behind a specialisation.
 
   chaotic.cachyos-eac.enable = true;
 
-  # NixOS kernels ship unsigned; sign them with our own db key so they still
-  # boot with Secure Boot on. The eac kernel keeps the CachyOS signature and
-  # must not be re-signed.
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+
+  # root is XFS on NVMe; both are modules in the CachyOS kernel. the base list
+  # also names modules that are built-in here, which breaks the initrd shrink
+  # step, so keep only real modules.
+  boot.initrd.availableKernelModules = lib.mkForce [
+    "nvme"
+    "xfs"
+    "usb_storage"
+    "sr_mod"
+  ];
+
+  # the cachyos module defaults to intel_iommu=on, but EAC greps for the literal
+  # string even on AMD, so keep it alongside the AMD-specific params.
+  boot.kernelParams = [
+    "lockdown=integrity"
+    "module.sig_enforce=1"
+    "iommu.passthrough=0"
+    "intel_iommu=on"
+    "amd_iommu=force_isolation"
+    "sysctl.kernel.kexec_load_disabled=1"
+  ];
+
+  # nixos kernels ship unsigned; sign them so they still boot with Secure Boot
+  # on. the cachyos eac kernel keeps its own signature and must not be
+  # re-signed.
   boot.loader.systemd-boot.extraInstallCommands = ''
     esp=${config.boot.loader.efi.efiSysMountPoint}
     for entry in "$esp"/loader/entries/*.conf; do
-      eac=0
       kernel=
       while IFS= read -r line; do
         case "$line" in
-          title*"(eac)"*) eac=1 ;;
           "linux "*) kernel=''${line#linux } ;;
         esac
       done < "$entry"
       [ -n "$kernel" ] || continue
-      if [ "$eac" = 1 ]; then continue; fi
+      case "$kernel" in
+        *cachyos-eac*) continue ;;
+      esac
       ${lib.getExe pkgs.sbctl} sign "$esp$kernel" || true
     done
   '';
@@ -47,29 +71,4 @@
       });
     })
   ];
-
-  # the module defaults to intel_iommu=on, but EAC greps for the literal string
-  # even on AMD, so keep it alongside the AMD-specific params.
-  specialisation.eac.configuration = { lib, pkgs, ... }: {
-    boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
-
-    # root is XFS on NVMe; both are modules in the CachyOS kernel. the base list
-    # also names modules that are built-in here, which breaks the initrd shrink
-    # step, so keep only real modules.
-    boot.initrd.availableKernelModules = lib.mkForce [
-      "nvme"
-      "xfs"
-      "usb_storage"
-      "sr_mod"
-    ];
-
-    boot.kernelParams = lib.mkForce [
-      "lockdown=integrity"
-      "module.sig_enforce=1"
-      "iommu.passthrough=0"
-      "intel_iommu=on"
-      "amd_iommu=force_isolation"
-      "sysctl.kernel.kexec_load_disabled=1"
-    ];
-  };
 }
