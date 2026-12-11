@@ -13,6 +13,7 @@ in
     # browsers
 
     # comms
+    (callPackage ../../pkgs/discord-phoenix.nix { }) # official native rust client (nitro early access)
     fluxer-canary-bin
     sable
     signal-desktop
