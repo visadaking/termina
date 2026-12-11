@@ -65,7 +65,7 @@
     };
 
     sable-next = {
-      url = "https://git.sable.moe/SableClient/sable-next/archive/59ad24fc9a652fce8593cbda104dbaa151f0b9aa.tar.gz";
+      url = "https://git.sable.moe/SableClient/sable-next/archive/f707103f1fa9357d946a8e1463277c4b37948dab.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
