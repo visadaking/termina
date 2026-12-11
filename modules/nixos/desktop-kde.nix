@@ -32,6 +32,6 @@
     kdePackages.kzones
     kdePackages.dynamic-workspaces
     kdePackages.discover
-    gparted
+    kdePackages.partitionmanager
   ];
 }
