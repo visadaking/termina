@@ -29,6 +29,7 @@
   vulkan-loader,
   wayland,
   libpulseaudio,
+  libva,
   fontconfig,
   freetype,
   gtk3,
@@ -102,6 +103,7 @@ stdenv.mkDerivation {
         vulkan-loader
         mesa
         libpulseaudio
+        libva
         alsa-lib
         libdrm
         gtk3
