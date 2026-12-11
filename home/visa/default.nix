@@ -27,6 +27,7 @@ in
     ./plasma/systemmonitor.nix
     ./plasma/kdeconnect.nix
     ./brave/brave.nix
+    ./nixcord/nixcord.nix
     ./nixvim/nixvim.nix
     ./zed/zed.nix
     ./kitty/kitty.nix
@@ -143,7 +144,6 @@ in
       "x-scheme-handler/https" = [ "brave-browser.desktop" ];
       "x-scheme-handler/about" = [ "brave-browser.desktop" ];
       "x-scheme-handler/unknown" = [ "brave-browser.desktop" ];
-      "x-scheme-handler/discord" = [ "discord.desktop" ];
 
       # music player
       "audio/mpeg" = [ "org.fooyin.fooyin.desktop" ];
