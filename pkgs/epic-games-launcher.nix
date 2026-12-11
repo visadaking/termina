@@ -32,7 +32,7 @@ appimageTools.wrapType2 {
   extraInstallCommands = ''
     install -Dm644 ${contents}/epic-games-launcher.desktop "$out/share/applications/epic-games-launcher.desktop"
     substituteInPlace "$out/share/applications/epic-games-launcher.desktop" \
-      --replace-fail 'Exec=EpicGamesLauncher' 'Exec=gamemoderun epic-games-launcher'
+      --replace-fail 'Exec=EpicGamesLauncher' 'Exec=epic-games-launcher'
     cp -r ${contents}/usr/share/icons "$out/share/"
   '';
 
