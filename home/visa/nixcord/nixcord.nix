@@ -11,6 +11,9 @@ let
       webScreenShareFixes = {
         enabled = true;
       };
+      Questcord = {
+        enabled = true;
+      };
     };
   };
   vencordSettingsFile = pkgs.writeText "vesktop-vencord-settings.json" (
@@ -22,6 +25,11 @@ in
   programs.nixcord = {
     enable = true;
     discord.enable = false;
+
+    # Vencord userplugins (bundled into the Vencord build)
+    userPlugins = {
+      questcord = "github:zpt0/Questcord/5598f677ada513ba930ac59e3e53caf27efed90d";
+    };
 
     vesktop = {
       enable = true;
