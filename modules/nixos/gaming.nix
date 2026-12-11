@@ -19,12 +19,6 @@ in
       proton-cachyos-bin
     ];
   };
-  # Fortnite needs the EAC kernel; keep the launcher in the specialisation too.
-  specialisation.eac.configuration = {
-    environment.systemPackages = [
-      epic-games-launcher
-    ];
-  };
 
   programs.gamescope = {
     enable = true;
