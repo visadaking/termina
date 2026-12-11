@@ -12,7 +12,7 @@ let
     wallpapers=()
     for f in "''${files[@]}"; do
       case "$f" in
-        */fastfetch-logo.jpg) continue ;;
+        */fastfetch-logo.jpg | */ergo-proxy-ne782l-2500x1406.jpg) continue ;;
       esac
       wallpapers+=("$f")
     done
@@ -37,6 +37,8 @@ in
     ../../../assets/wallpapers/ergo-proxy-ne782l-2500x1406.jpg;
   home.file."Pictures/Wallpapers/scott-pilgrim-ramona.jpg".source =
     ../../../assets/wallpapers/scott-pilgrim-ramona.jpg;
+  home.file."Pictures/Wallpapers/scott-pilgrim-ramona-2.png".source =
+    ../../../assets/wallpapers/scott-pilgrim-ramona-2.png;
   home.file."Pictures/Wallpapers/HX9lDRKacAAYOY1.jpg".source =
     ../../../assets/wallpapers/HX9lDRKacAAYOY1.jpg;
   home.file."Pictures/Wallpapers/termina-2-slytherin-anime.jpg".source =
