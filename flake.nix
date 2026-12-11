@@ -53,11 +53,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixcord = {
-      url = "github:4evy/nixcord";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     termina-dots = {
       url = "github:visadaking/termina-dots";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -97,7 +92,6 @@
       maid-runner,
       nixvim,
       nix-index-database,
-      nixcord,
       sable-next,
       chaotic,
       termina-dots,
@@ -246,7 +240,6 @@
                 maid-bt.homeModules.default
                 maid-runner.homeModules.default
                 nixvim.homeModules.nixvim
-                nixcord.homeModules.nixcord
               ];
               home-manager.users.visa = import ./home/visa;
             }

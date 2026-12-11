@@ -14,6 +14,7 @@ in
 
     # comms
     discord # electron fallback
+    vesktop # discord client with vencord built in
     fluxer-canary-bin
     sable
     signal-desktop
