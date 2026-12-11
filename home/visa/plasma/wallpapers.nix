@@ -35,8 +35,6 @@ in
     ../../../assets/wallpapers/ergo-proxy-kw9yj7-1920x1080.png;
   home.file."Pictures/Wallpapers/ergo-proxy-ne782l-2500x1406.jpg".source =
     ../../../assets/wallpapers/ergo-proxy-ne782l-2500x1406.jpg;
-  home.file."Pictures/Wallpapers/scott-pilgrim-ramona.jpg".source =
-    ../../../assets/wallpapers/scott-pilgrim-ramona.jpg;
   home.file."Pictures/Wallpapers/scott-pilgrim-ramona-2.png".source =
     ../../../assets/wallpapers/scott-pilgrim-ramona-2.png;
   home.file."Pictures/Wallpapers/HX9lDRKacAAYOY1.jpg".source =
