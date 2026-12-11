@@ -27,6 +27,7 @@ in
     ./plasma/systemmonitor.nix
     ./plasma/kdeconnect.nix
     ./brave/brave.nix
+    ./vesktop/vesktop.nix
     ./nixvim/nixvim.nix
     ./zed/zed.nix
     ./kitty/kitty.nix
