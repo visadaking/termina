@@ -71,4 +71,12 @@
       });
     })
   ];
+
+  # escape hatch: stock nixpkgs kernel without lockdown/signature enforcement,
+  # for the day you need unsigned modules or kexec. boot into it with
+  # `t-normal`, then reboot. the normal kernel is not EAC-capable.
+  specialisation.normal.configuration = { lib, pkgs, ... }: {
+    boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
+    boot.kernelParams = lib.mkForce [ ];
+  };
 }

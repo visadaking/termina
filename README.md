@@ -61,6 +61,7 @@ t-edit          # open termina in nvim
 # build/switch
 t-switch        # rebuild + switch, shows package diff
 t-boot          # rebuild + set for next boot
+t-normal        # boot the stock kernel specialisation (no eac/lockdown), then reboot
 t-dry           # build without activating
 t-check         # flake check
 t-clean         # gc old generations + optimise store
