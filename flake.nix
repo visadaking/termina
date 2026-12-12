@@ -227,13 +227,20 @@
                 )
               ];
             }
-            {
+            ({ pkgs, ... }: {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit inputs system; };
-              home-manager.backupCommand = "${
-                nixpkgs.legacyPackages.${system}.bash
-              }/bin/bash -c 'mv -- \"$1\" \"$1.bak-$(date +%s)\"' --";
+              # HM word-splits this env var into argv and systemd expands % in
+              # Environment=, so an inline `bash -c '...'` breaks. Ship a script.
+              home-manager.backupCommand = toString (
+                pkgs.writeShellScript "hm-backup" ''
+                  target="$1"
+                  if [[ -e "$target" || -L "$target" ]]; then
+                    ${pkgs.coreutils}/bin/mv -- "$target" "$target.bak-$(${pkgs.coreutils}/bin/date +%s)"
+                  fi
+                ''
+              );
               home-manager.sharedModules = [
                 plasma-manager.homeModules.plasma-manager
                 sunshine-screen.homeModules.default
@@ -242,7 +249,7 @@
                 nixvim.homeModules.nixvim
               ];
               home-manager.users.visa = import ./home/visa;
-            }
+            })
           ];
         };
     in
