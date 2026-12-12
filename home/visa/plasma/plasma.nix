@@ -67,6 +67,10 @@ in
   xdg.dataFile."color-schemes/Termina.colors".source =
     "${inputs.termina-dots}/plasma/color-schemes/Termina.colors";
 
+  # System sound theme (from termina-dots)
+  xdg.dataFile."sounds/modern-minimal-ui-sounds".source =
+    "${inputs.termina-dots}/assets/sounds/modern-minimal-ui-sounds";
+
   # plasma manager
   # keybinds
   # wallpapers
@@ -133,6 +137,8 @@ in
       kdeglobals.General.AccentColor = "92,185,174";
       kdeglobals.General.TerminalApplication = "kitty";
       kdeglobals.General.TerminalService = "kitty.desktop";
+      # system sounds (theme installed from termina-dots)
+      kdeglobals.Sounds.Theme = "modern-minimal-ui-sounds";
       # Spectacle: stupid fucking pop up
       spectaclerc.General.clipboardGroup = "PostScreenshotCopyImage";
       spectaclerc.GuiConfig.quitAfterSaveCopyExport = true;
