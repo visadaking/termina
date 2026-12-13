@@ -240,9 +240,4 @@ in
       };
     };
   };
-
-  # kglobalshortcutsrc: managed as writable copy (plasma-manager writes to it during activation)
-  home.activation.kglobalshortcutsrc = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    $DRY_RUN_CMD install -m 644 ${../../../assets/plasma/kglobalshortcutsrc} "$HOME/.config/kglobalshortcutsrc"
-  '';
 }
