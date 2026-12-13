@@ -140,7 +140,6 @@
                       bat
                       beets
                       bottles
-                      dolphin-emu
                       dualsensectl
                       eartag
                       ente-auth
