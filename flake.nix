@@ -260,7 +260,6 @@
       };
 
       packages.${system} = {
-        whyd = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/whyd.nix { };
         openal-win = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/openal-win.nix { };
         termina-cursors = termina-dots.packages.${system}.termina-cursors;
       };

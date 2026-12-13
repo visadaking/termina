@@ -1,7 +1,4 @@
 { pkgs, ... }:
-let
-  whyd = pkgs.callPackage ../../pkgs/whyd.nix { };
-in
 {
   home.packages = with pkgs; [
     # themes
@@ -77,7 +74,6 @@ in
     speedtest-cli
     # amdgpu stuff
     amdgpu_top
-    whyd # diagnose previous-boot freeze/crash/shutdown from journal (vmaltarello/whyd)
     yt-dlp
     tokei
     typos
