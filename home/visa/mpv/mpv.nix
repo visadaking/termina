@@ -56,4 +56,9 @@
       deinterlace = "auto";
     };
   };
+
+  # the shim reads its own mpv.conf, so pull in the settings above
+  xdg.configFile."jellyfin-mpv-shim/mpv.conf".text = ''
+    include=~/.config/mpv/mpv.conf
+  '';
 }
