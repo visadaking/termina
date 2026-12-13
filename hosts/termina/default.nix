@@ -88,10 +88,13 @@ in
   # i2c/DDC access (for ddcutil / sunshine-screen)
   hardware.i2c.enable = true;
 
-  # udev rules for bluetooth
+  # udev rules for usb peripherals
   services.udev.extraRules = lib.mkAfter ''
     # disable autosuspend for bluetooth
     SUBSYSTEM=="usb", ATTR{bDeviceClass}=="e0", ATTR{bDeviceSubClass}=="01", ATTR{bDeviceProtocol}=="01", TEST=="power/control", ATTR{power/control}="on"
+
+    # ASUS AURA LED controller: on-board RGB mcu, aura disabled in bios, keep it off the bus
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0b05", ATTR{idProduct}=="19af", ATTR{authorized}="0"
   '';
 
   # smart health
