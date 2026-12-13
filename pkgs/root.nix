@@ -11,7 +11,7 @@ let
   version = "latest";
   src = fetchurl {
     url = "https://installer.rootapp.com/installer/Linux/X64/Root.AppImage";
-    hash = "sha256-kAaeeEB5qQNkCYX0ERO6IIpBDzCuxtrVI31Ypi1MvNg=";
+    hash = "sha256-9Y9b9Lp600HYVfenVtwzWiA3aqSamwrrLm/BZYDCc+4=";
   };
   appimageContents = appimageTools.extract { inherit pname version src; };
 in
