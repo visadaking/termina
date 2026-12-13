@@ -79,6 +79,8 @@ in
     # wine staging 64bit
     unstable.wineWow64Packages.staging
     winetricks
+    # windows vst bridge for audio plugins (includes its own wine)
+    yabridge
     openal-win
     # common gaming/audio libs
     openal
