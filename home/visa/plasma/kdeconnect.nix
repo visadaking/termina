@@ -85,8 +85,53 @@ let
   kdeconnectCommandsIni = lib.replaceStrings [ "\\" "\"" ] [ "\\\\" "\\\"" ] (
     builtins.toJSON kdeconnectCommands
   );
+
+  # kdeconnectd is a QApplication and Qt treats an unreachable platform plugin
+  # as fatal (qFatal -> SIGABRT), see https://bugs.kde.org/show_bug.cgi?id=529940.
+  # Plasma D-Bus-activates org.kde.kdeconnect during early session startup, which
+  # can easily happen before plasma-kwin_wayland has created its socket; the
+  # daemon then aborts and drkonqi pops a coredump dialog at login.
+  # Wait (max 5s) for the compositor socket before exec'ing, and only fall back
+  # to a headless platform when none shows up, so the daemon never aborts.
+  # Waiting keeps the normal Wayland platform, which the clipboard plugin needs
+  # for wlr-data-control (KSystemClipboard).
+  kdeconnectd = pkgs.writeShellScript "kdeconnectd-wait" ''
+    daemon=${lib.getExe' pkgs.kdePackages.kdeconnect-kde "kdeconnectd"}
+
+    if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+      found=
+      i=0
+      while [ "$i" -lt 50 ]; do
+        wl="$WAYLAND_DISPLAY"
+        if [ -z "$wl" ]; then
+          for s in "$XDG_RUNTIME_DIR"/wayland-*; do
+            [ -S "$s" ] && wl="''${s##*/}"
+          done
+        fi
+        if [ -n "$wl" ] && [ -S "$XDG_RUNTIME_DIR/$wl" ]; then
+          export WAYLAND_DISPLAY="$wl"
+          found=1
+          break
+        fi
+        i=$((i + 1))
+        sleep 0.1
+      done
+      [ -n "$found" ] || export QT_QPA_PLATFORM=offscreen
+    fi
+
+    exec "$daemon" "$@"
+  '';
 in
 {
+  # Use the waiting wrapper for D-Bus activation instead of the plain binary.
+  # XDG_DATA_HOME (~/.local/share) is searched before the system profile, so
+  # this takes precedence over the service file shipped in the nixpkgs package.
+  home.file.".local/share/dbus-1/services/org.kde.kdeconnect.service".text = ''
+    [D-BUS Service]
+    Name=org.kde.kdeconnect
+    Exec=${kdeconnectd}
+  '';
+
   home.activation.kdeconnectRuncommand = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     kde_dir="$HOME/.config/kdeconnect/5356cbe09e0a454cbcf086511c34833e/kdeconnect_runcommand"
     $DRY_RUN_CMD mkdir -p "$kde_dir"
