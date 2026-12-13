@@ -36,6 +36,7 @@ in
     ./sable/sable.nix
     ./nightcap/nightcap.nix
     ./qbittorrent/qbittorrent.nix
+    ./mpv/mpv.nix
     ./zsh
   ];
 
