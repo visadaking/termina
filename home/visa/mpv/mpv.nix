@@ -22,13 +22,9 @@
       correct-downscaling = true;
       linear-downscaling = true;
       sigmoid-upscaling = true;
-      deband = true;
-      deband-iterations = 2;
 
-      # 23.976/24p content on a 200hz panel
+      # 24p on a 200hz panel, no temporal smoothing
       video-sync = "display-resample";
-      interpolation = true;
-      tscale = "oversample";
 
       dither-depth = "auto";
       target-colorspace-hint = true;
