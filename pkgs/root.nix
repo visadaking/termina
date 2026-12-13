@@ -1,5 +1,9 @@
 # Root - packaged from official Linux AppImage.
 # Installer: https://installer.rootapp.com/installer/Linux/X64/Root.AppImage
+#
+# The installer URL is a rolling build that Root re-uploads in place, so the
+# hash below goes stale and a rebuild fails with a hash mismatch. Refresh it:
+#   nix store prefetch-file --json https://installer.rootapp.com/installer/Linux/X64/Root.AppImage
 {
   appimageTools,
   fetchurl,
@@ -18,7 +22,12 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
-  extraPkgs = pkgs: [ pkgs.procps ];
+  # Root is Avalonia and renders its web views through WebKitGTK 4.1, which the
+  # AppImage does not bundle, so it shows "Web view runtime unavailable".
+  extraPkgs = pkgs: [
+    pkgs.procps
+    pkgs.webkitgtk_4_1
+  ];
   extraBwrapArgs = [ "--symlink ${procps}/bin/ps /bin/ps" ];
 
   extraInstallCommands = ''
