@@ -38,8 +38,7 @@
     libva-utils # provides vainfo (VA-API capability/driver info)
     # editors (i miss camtasia studio but kdenlive sucks)
     shotcut
-    jellyfin-media-player # jellyfin desktop not server
-    jellyfin-mpv-shim # mpv-backed jellyfin client, resumes from the server
+    jellyfin-mpv-shim # mpv-backed jellyfin client, server-side resume
     nicotine-plus
 
     # files/sync/productivity
