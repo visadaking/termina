@@ -53,8 +53,7 @@ in
     XCOMPOSEFILE = "${pkgs.libx11}/share/X11/locale/en_US.UTF-8/Compose";
   };
 
-  # G25F2 with VRR set to Automatic
-  xdg.configFile."kwinoutputconfig.json".source = ../../../assets/plasma/kwinoutputconfig-g25f2.json;
+  # kwinoutputconfig.json is owned by KWin at runtime (per-output/EDID), keep it native.
   xdg.configFile."plasma-org.kde.plasma.desktop-appletsrc" = {
     source = ../../../assets/plasma/plasma-org.kde.plasma.desktop-appletsrc;
     force = false;
