@@ -43,11 +43,11 @@
 
 stdenv.mkDerivation rec {
   pname = "desktop-plus";
-  version = "3.6.12.0";
+  version = "3.7.2.0";
 
   src = fetchurl {
     url = "https://github.com/desktop-plus/desktop-plus/releases/download/v${version}/DesktopPlus-v${version}-linux-x86_64.deb";
-    hash = "sha256-kaxR6fM46kptiqQd2/VH10N+q8i7h1CVWpoQuPiiPYc=";
+    hash = "sha256-dl1o1jBIgUKysMxSHS5owku2kzrwXaLGV3mIDl2wleY=";
   };
 
   nativeBuildInputs = [
