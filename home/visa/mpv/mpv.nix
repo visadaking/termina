@@ -45,5 +45,15 @@
       keep-open = "yes";
       cache = true;
     };
+
+    # deband is worth it on sd: dvd, old recordings, low-res anime.
+    # 1080p+ stays untouched, since it eats fine detail there.
+    profiles.sd = {
+      profile-desc = "low-res sources";
+      profile-cond = "height <= 720";
+      deband = true;
+      deband-iterations = 2;
+      deinterlace = "auto";
+    };
   };
 }
