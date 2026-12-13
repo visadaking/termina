@@ -39,7 +39,6 @@
     # editors (i miss camtasia studio but kdenlive sucks)
     shotcut
     jellyfin-media-player # jellyfin desktop client
-    jellyfin-mpv-shim # mpv-backed jellyfin client, server-side resume
     nicotine-plus
 
     # files/sync/productivity
