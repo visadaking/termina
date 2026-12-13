@@ -80,6 +80,7 @@ in
   boot.kernelModules = [
     "btusb"
     "sr_mod"
+    "sg" # scsi generic, makemkv needs /dev/sg* to see the drive
     "cdrom"
     "uvcvideo"
   ];
