@@ -19,6 +19,7 @@
 
   time.timeZone = "Asia/Jerusalem";
   i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocales = [ "en_IL/UTF-8" ];
   services.xserver.xkb = {
     layout = "us,il";
     variant = ",";
