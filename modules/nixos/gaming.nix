@@ -72,7 +72,11 @@ in
 
   environment.systemPackages = with pkgs; [
     epic-games-launcher
-    heroic
+    heroic-unwrapped
+    # heroic-unwrapped runs without the FHS runtime that the wrapped
+    # package bundles; keep the helper tools winetricks/installers expect.
+    cabextract
+    p7zip
     faugus-launcher
     mangohud
     gamescope
