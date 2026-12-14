@@ -65,6 +65,13 @@
           "a2dp_sink"
           "a2dp_source"
         ];
+        # LDAC stalls on the RTL8761BU adapter (silence/transport timeouts,
+        # even wireplumber crashes); keep to AAC + SBC-XQ + SBC.
+        "bluez5.codecs" = [
+          "aac"
+          "sbc_xq"
+          "sbc"
+        ];
       };
     };
   };
