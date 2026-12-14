@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   ...
 }:
 {
@@ -69,6 +70,9 @@
   # bluetooth for TP-LINK UB600 / RTL8761BU
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
+  # BLE MIDI is unused; its GATT profile Release call is denied by the
+  # D-Bus policy on every session logout ("A security policy denied").
+  hardware.bluetooth.disabledPlugins = [ "midi" ];
   hardware.bluetooth.settings = {
     General = {
       ControllerMode = "dual";
@@ -77,8 +81,12 @@
     };
     Policy = {
       AutoEnable = true;
-      ReconnectAttempts = 7;
-      ReconnectIntervals = "1,2,4,8,16,32,64";
+      # The buds keep advertising HID/audio SDP records while asleep in
+      # the case. The stock 7 attempts x 64s produced the "Host is down"
+      # storm in the journal; Maid BT owns reconnect scheduling, so keep
+      # only a short ladder for the link-loss case.
+      ReconnectAttempts = 3;
+      ReconnectIntervals = "5,20,60";
     };
   };
 
