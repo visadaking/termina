@@ -95,6 +95,11 @@ in
 
     # ASUS AURA LED controller: on-board RGB mcu, aura disabled in bios, keep it off the bus
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0b05", ATTR{idProduct}=="19af", ATTR{authorized}="0"
+
+    # PROM21 xHCI (0000:0c:00.0): wakeup enabled + pending USB wake makes
+    # hcd_pci_suspend return -EBUSY (-16) and abort system suspend. Disable
+    # wakeup on this controller so suspend can complete reliably.
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1022", ATTR{device}=="0x43f7", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
   '';
 
   # smart health
