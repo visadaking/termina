@@ -74,7 +74,13 @@ in
 
   # wake on lan
   # sleep for wol
-  networking.interfaces.eno1.wakeOnLan.enable = true;
+  # Configure the .link directly instead of networking.interfaces.eno1 so
+  # NixOS does not generate per-interface proxy_arp/use_tempaddr sysctls that
+  # fail before eno1 exists during early boot.
+  systemd.network.links."40-eno1" = {
+    matchConfig.OriginalName = "eno1";
+    linkConfig.WakeOnLan = "magic";
+  };
 
   # for cameera and cd drive
   boot.kernelModules = [
