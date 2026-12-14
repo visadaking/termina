@@ -112,6 +112,7 @@ in
   programs.maid-bt.enable = true;
   # no settings here on purpose: the plasmoid owns ~/.config/maid-watcher/config.json
   services.maid-bt.maidWatcher.enable = true;
+  services.maid-bt.wireplumber.enable = true;
   programs.maid-runner.enable = true;
 
   programs.obs-studio = {

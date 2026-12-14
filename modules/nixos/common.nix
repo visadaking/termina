@@ -56,24 +56,6 @@
         "default.clock.max-quantum" = 2048;
       };
     };
-    # bluetooth A2DP
-    wireplumber.extraConfig."10-bluez" = {
-      "monitor.bluez.properties" = {
-        "bluez5.enable-sbc-xq" = true;
-        "bluez5.enable-hw-volume" = true;
-        "bluez5.roles" = [
-          "a2dp_sink"
-          "a2dp_source"
-        ];
-        # LDAC stalls on the RTL8761BU adapter (silence/transport timeouts,
-        # even wireplumber crashes); keep to AAC + SBC-XQ + SBC.
-        "bluez5.codecs" = [
-          "aac"
-          "sbc_xq"
-          "sbc"
-        ];
-      };
-    };
   };
   security.rtkit.enable = true;
 
