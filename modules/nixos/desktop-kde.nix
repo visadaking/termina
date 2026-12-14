@@ -1,9 +1,22 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   services.xserver.enable = true; # wish that steam was native wayland so i can nuke xserver off my pc and this planet :)
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.desktopManager.plasma6.enable = true;
+
+  # kscreenlocker probes the kde-fingerprint PAM service even when fprintd is
+  # disabled. NixOS only ships it when services.fprintd.enable is on, so it
+  # otherwise falls back to /etc/pam.d/other and spams pam_warn on every
+  # unlock attempt. Deny fingerprint auth cleanly when no reader is configured.
+  security.pam.services.kde-fingerprint = lib.mkIf (!config.services.fprintd.enable) {
+    text = ''
+      auth required ${pkgs.linux-pam}/lib/security/pam_deny.so
+      account required ${pkgs.linux-pam}/lib/security/pam_deny.so
+      password required ${pkgs.linux-pam}/lib/security/pam_deny.so
+      session required ${pkgs.linux-pam}/lib/security/pam_deny.so
+    '';
+  };
 
   # xwayland (the better x11)
   programs.xwayland.enable = true;
