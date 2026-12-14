@@ -140,11 +140,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796496926,
-        "narHash": "sha256-mfkVlEbHaDF8oQh7rFhAYmGZe9SedkFt9dmvVglE5Hw=",
+        "lastModified": 1797274597,
+        "narHash": "sha256-XqFPhilsngEJgZQ5vzXsSDB2XeAUCXmVF2Glk0IVUJo=",
         "owner": "Maidware-Project",
         "repo": "Maid-BT",
-        "rev": "c4984b5f4f76c4c11f7352b15b0838a726722bec",
+        "rev": "aec3f9b3b57df83264716c57810c61a9ce3cffd9",
         "type": "github"
       },
       "original": {
