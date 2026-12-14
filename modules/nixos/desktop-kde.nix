@@ -32,6 +32,9 @@
     merkuro
     okular
     qrca
+    # experimental Plasma theme; its Qt plugin is built against a different
+    # Qt private ABI than other apps and breaks platform-theme loading
+    union
   ];
 
   # ewterm ugly terminal
