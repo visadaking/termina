@@ -151,7 +151,7 @@
                       ghostty
                       goverlay
                       handbrake
-                      heroic-unwrapped
+                      heroic
                       hyfetch
                       jellyfin-media-player
                       keepassxc
