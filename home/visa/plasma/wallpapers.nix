@@ -41,6 +41,8 @@ in
     ../../../assets/wallpapers/HX9lDRKacAAYOY1.jpg;
   home.file."Pictures/Wallpapers/termina-2-slytherin-anime.jpg".source =
     ../../../assets/wallpapers/termina-2-slytherin-anime.jpg;
+  home.file."Pictures/Wallpapers/alita-battle-angel-4k.jpg".source =
+    ../../../assets/wallpapers/alita-battle-angel-4k.jpg;
   home.file."Videos/Live Wallpapers/default.mp4".source = ../../../assets/live-wallpapers/default.mp4;
 
   # wallpaper rotation (every hour)
