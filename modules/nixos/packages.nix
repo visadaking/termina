@@ -3,6 +3,7 @@ let
   # makemkv 2.0.0 pinned: upstream serves the 2.1.0 tarballs under the normal
   # download names, /old/ still has the real 2.0.0.
   makemkv = pkgs.makemkv.overrideAttrs (_: {
+    version = "2.0.0";
     srcs = [
       (pkgs.fetchurl {
         url = "https://www.makemkv.com/download/old/makemkv-bin-2.0.0.tar.gz";
