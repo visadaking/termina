@@ -1,9 +1,46 @@
 { config, lib, pkgs, ... }:
+let
+  plasmaWorkspace = pkgs.kdePackages.plasma-workspace;
+
+  # nixpkgs propagates the experimental Union Qt style through
+  # plasma-workspace, putting its ABI-broken plugin into QT_PLUGIN_PATH.
+  # Filter it out before Plasma starts so every session app inherits a
+  # clean environment without rebuilding the whole KDE stack.
+  plasmaSessionWrapper = pkgs.writeShellScript "plasma-session-no-union" ''
+    set -e
+    strip_union() {
+      local IFS=:
+      local part out=""
+      for part in $1; do
+        case "$part" in
+          *-union-*) continue ;;
+        esac
+        out="''${out:+$out:}$part"
+      done
+      printf '%s' "$out"
+    }
+    QT_PLUGIN_PATH="$(strip_union "''${QT_PLUGIN_PATH:-}")"
+    QML2_IMPORT_PATH="$(strip_union "''${QML2_IMPORT_PATH:-}")"
+    NIXPKGS_QT6_QML_IMPORT_PATH="$(strip_union "''${NIXPKGS_QT6_QML_IMPORT_PATH:-}")"
+    export QT_PLUGIN_PATH QML2_IMPORT_PATH NIXPKGS_QT6_QML_IMPORT_PATH
+    exec ${plasmaWorkspace}/libexec/plasma-dbus-run-session-if-needed \
+      ${plasmaWorkspace}/bin/.startplasma-wayland-wrapped "$@"
+  '';
+
+  plasmaSession = pkgs.runCommand "plasma-session-no-union" { } ''
+    mkdir -p $out/share/wayland-sessions
+    cp -a ${plasmaWorkspace.sessions}/share/wayland-sessions/. $out/share/wayland-sessions/
+    chmod -R u+w $out/share/wayland-sessions
+    sed -i 's|^Exec=.*|Exec=${plasmaSessionWrapper}|' $out/share/wayland-sessions/plasma.desktop
+    sed -i 's|^TryExec=.*|TryExec=${plasmaSessionWrapper}|' $out/share/wayland-sessions/plasma.desktop
+  '' // { providedSessions = [ "plasma" ]; };
+in
 {
   services.xserver.enable = true; # wish that steam was native wayland so i can nuke xserver off my pc and this planet :)
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.desktopManager.plasma6.enable = true;
+  services.displayManager.sessionPackages = lib.mkForce [ plasmaSession ];
 
   # kscreenlocker probes the kde-fingerprint PAM service even when fprintd is
   # disabled. NixOS only ships it when services.fprintd.enable is on, so it
