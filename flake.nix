@@ -183,7 +183,6 @@
                       scrcpy
                       shotcut
                       signal-desktop
-                      simplex-chat-desktop
                       speedtest-cli
                       spotify
                       starship

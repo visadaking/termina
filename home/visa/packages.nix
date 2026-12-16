@@ -19,7 +19,6 @@
     telegram-desktop
 
     zoom-us
-    simplex-chat-desktop
     quassel # IRC client
 
     # media
