@@ -4,7 +4,6 @@
     # themes
     kdePackages.breeze-icons
     (callPackage ../../pkgs/papirus-icon-theme-teal.nix { })
-    (callPackage ../../pkgs/plasma-smart-video-wallpaper-reborn.nix { })
     # (cursor theme: Termina Night by default + Termina Morning via plasma/plasma.nix, termina-dots packages.termina-cursors)
 
     # browsers

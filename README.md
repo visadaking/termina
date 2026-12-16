@@ -9,7 +9,6 @@ a personal stable atomic configuration with semi-dendritic layout, flake + home 
 ├── assets/
 │   ├── brave/
 │   ├── feishin/
-│   ├── live-wallpapers/
 │   ├── plasma/
 │   ├── sable-themes/
 │   ├── telegram/
