@@ -1,5 +1,9 @@
 # termina
 
+## ARCHIEVED
+
+i decided to stop using nix as of 18/12/2026, and i will not return to using it
+
 a personal stable atomic configuration with semi-dendritic layout, flake + home manager + plasma manager
 
 ## layout 

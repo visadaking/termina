@@ -31,6 +31,7 @@ in
     ./nixvim/nixvim.nix
     ./zed/zed.nix
     ./kitty/kitty.nix
+    ./ghostty/ghostty.nix
     ./starship/starship.nix
     ./fastfetch/fastfetch.nix
     ./sable/sable.nix
@@ -143,11 +144,11 @@ in
     enable = true;
     defaultApplications = {
       # web browser
-      "text/html" = [ "brave-browser.desktop" ];
-      "x-scheme-handler/http" = [ "brave-browser.desktop" ];
-      "x-scheme-handler/https" = [ "brave-browser.desktop" ];
-      "x-scheme-handler/about" = [ "brave-browser.desktop" ];
-      "x-scheme-handler/unknown" = [ "brave-browser.desktop" ];
+      "text/html" = [ "org.ladybird.Ladybird.desktop" ];
+      "x-scheme-handler/http" = [ "org.ladybird.Ladybird.desktop" ];
+      "x-scheme-handler/https" = [ "org.ladybird.Ladybird.desktop" ];
+      "x-scheme-handler/about" = [ "org.ladybird.Ladybird.desktop" ];
+      "x-scheme-handler/unknown" = [ "org.ladybird.Ladybird.desktop" ];
 
       # music player
       "audio/mpeg" = [ "org.fooyin.fooyin.desktop" ];
@@ -200,8 +201,8 @@ in
 
   home.sessionVariables = {
     EDITOR = "nvim";
-    BROWSER = "brave";
-    TERMINAL = "kitty";
+    BROWSER = "ladybird";
+    TERMINAL = "ghostty";
     NH_FLAKE = "$HOME/Projects/nix/termina";
     # disable speech-dispatcher integration in electron wrappers (avoids crashes, thank you discord.)
     NIXOS_SPEECH = "False";

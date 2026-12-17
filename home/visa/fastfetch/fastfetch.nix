@@ -108,7 +108,8 @@
           {
             "type": "disk",
             "key": "└ 󰋊 Disk",
-            "keyColor": "cyan"
+            "keyColor": "cyan",
+            "showReadOnly": false
           },
           "break",
           {

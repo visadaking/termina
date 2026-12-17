@@ -163,6 +163,9 @@
   # localsend
   programs.localsend.enable = true;
 
+  # ladybird browser
+  programs.ladybird.enable = true;
+
   # fonts
   fonts.packages = with pkgs; [
     noto-fonts

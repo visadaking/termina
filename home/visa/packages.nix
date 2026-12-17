@@ -79,6 +79,7 @@
 
     # terminal/tools + configs to migrate
     kitty
+    ghostty
     hyfetch
     starship
     cowsay

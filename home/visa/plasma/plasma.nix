@@ -134,8 +134,8 @@ in
       };
       # from old dotfiles
       kdeglobals.General.AccentColor = "92,185,174";
-      kdeglobals.General.TerminalApplication = "kitty";
-      kdeglobals.General.TerminalService = "kitty.desktop";
+      kdeglobals.General.TerminalApplication = "ghostty";
+      kdeglobals.General.TerminalService = "com.mitchellh.ghostty.desktop";
       # system sounds (theme installed from termina-dots)
       kdeglobals.Sounds.Theme = "modern-minimal-ui-sounds";
       # Spectacle: stupid fucking pop up
